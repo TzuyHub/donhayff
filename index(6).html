@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="FFVN Sensi Lab: kiểm tra thông tin trình duyệt, thử thao tác vuốt, tạo và lưu cấu hình độ nhạy Free Fire VN.">
+<title>FFVN Sensi Lab · Device & Aim Tuning</title>
+<style>
+:root{
+  color-scheme:dark;--bg:#0b0d12;--panel:#141820;--panel2:#1b222d;--panel3:#222b38;
+  --line:#2a3443;--text:#edf2f8;--muted:#9aa8b9;--red:#ff514d;--red2:#c92d32;
+  --gold:#e3b35b;--green:#5bd39d;--blue:#80a8ff;--radius:17px;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse 100% 35% at 50% 0%,#5e20251c,transparent 70%),linear-gradient(180deg,#10141c,#0b0d12 55%);color:var(--text);font:14px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:#ff8580;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1050px;margin:auto;padding:0 15px calc(82px + var(--safe-bottom))}
+header{position:sticky;top:0;z-index:30;padding-top:var(--safe-top);background:#0d1119eF;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.top-inner{max-width:1050px;margin:auto;padding:10px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#ff7770,#a61e2b);font-weight:1000;color:white;box-shadow:0 7px 22px #e5393533}
+.brand b{display:block;font-size:14px;letter-spacing:.5px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.version{border:1px solid #754345;background:#351d24;color:#ffaaa6;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.icon-btn,.btn{border:1px solid var(--line);background:var(--panel2);border-radius:11px;padding:9px 12px;font-weight:700;font-size:12px}
+.icon-btn{width:37px;height:37px;padding:0}
+.nav{max-width:1050px;margin:auto;padding:0 15px 9px;display:flex;gap:6px;overflow:auto}
+.nav button{flex:1;min-width:max-content;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);padding:8px 11px;font-size:12px;font-weight:750}
+.nav button.active{background:var(--panel2);border-color:var(--line);color:#fff}
+main{padding-top:18px}
+.hero{padding:23px;border:1px solid #61343b;border-radius:22px;background:linear-gradient(120deg,#291c26,#171d29 60%,#192b3c);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-80px;top:-105px;background:#fa55551b;filter:blur(4px)}
+.eyebrow{color:#ff8b85;font-size:10px;font-weight:850;letter-spacing:1.7px}
+.hero h1{font-size:clamp(24px,5vw,36px);line-height:1.13;margin:8px 0}
+.hero p{margin:0;color:#c1cbd7;max-width:720px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stack{display:flex;flex-direction:column;gap:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+.btn.primary{background:linear-gradient(110deg,var(--red),#b82d3e);border-color:#ff777088;color:white}
+.btn.secondary{background:#293342}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px;margin-top:14px}
+.card{grid-column:span 12;background:linear-gradient(180deg,#ffffff06,transparent 55%),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
+.span-6{grid-column:span 6}.span-8{grid-column:span 8}.span-4{grid-column:span 4}
+.card h2{font-size:16px;margin:0 0 5px}
+.card h3{font-size:13px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 13px}
+.tab{display:none;animation:fade .18s ease}
+.tab.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.section-title{margin:18px 0 9px;color:#b6c1cf;font-size:11px;font-weight:850;letter-spacing:1px;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:#0e131c;border:1px solid #273344;border-radius:12px;padding:11px;min-width:0}
+.stat strong{display:block;font:700 15px/1.35 ui-monospace,Consolas,monospace;color:#f4f7fb;overflow-wrap:anywhere}
+.stat small{display:block;color:var(--muted);font-size:10.5px;margin-top:4px}
+.status{color:var(--muted);font-size:11.5px;margin-top:10px;min-height:18px}
+.notice{padding:11px 12px;border:1px solid #374253;border-left:3px solid var(--gold);background:#27251f;border-radius:0 11px 11px 0;color:#d3c9b7;font-size:12px}
+.notice.ok{border-left-color:var(--green);background:#14271f}
+.notice.warn{border-left-color:#f0a24b;background:#2b2119}
+.field{margin:11px 0;min-width:0}
+.field label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:#c8d1dd;margin-bottom:6px}
+.field label b,.value{font:700 12px ui-monospace,Consolas,monospace;color:#fff}
+input[type=text],input[type=number],input[type=url],select{width:100%;border:1px solid #374456;background:#0d131d;border-radius:10px;padding:10px 11px;outline:none;min-width:0}
+input:focus,select:focus{border-color:#ea6662}
+input[type=range]{width:100%;accent-color:var(--red)}
+/* Thanh độ nhạy mô phỏng phong cách thanh kéo trong Free Fire */
+.ff-sensitivity-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ff-setting{min-width:0;padding:12px 12px 9px;border:1px solid #344050;border-radius:13px;background:linear-gradient(180deg,#202936,#151c27)}
+.ff-setting-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.ff-setting-name{min-width:0;display:flex;flex-direction:column;gap:1px}
+.ff-setting-name b{font-size:12px;color:#f4f6f9;letter-spacing:.2px}
+.ff-setting-name small{font-size:10px;color:#9aa8b9}
+.ff-value{min-width:43px;padding:4px 7px;text-align:center;border:1px solid #9c4b3e;border-radius:8px;background:#382329;color:#ffaaa0;font:800 14px ui-monospace,Consolas,monospace}
+.ff-range{display:block;width:100%;height:25px;margin:0;padding:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:pan-y}
+.ff-range::-webkit-slider-runnable-track{height:7px;border-radius:99px;background:linear-gradient(90deg,#f05a4f 0%,#ff9c52 var(--range-progress,50%),#45505e var(--range-progress,50%),#45505e 100%);box-shadow:inset 0 1px 2px #0008}
+.ff-range::-moz-range-track{height:7px;border-radius:99px;background:#45505e}
+.ff-range::-moz-range-progress{height:7px;border-radius:99px;background:linear-gradient(90deg,#f05a4f,#ff9c52)}
+.ff-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:19px;height:19px;margin-top:-6px;border:3px solid #ffe4d7;border-radius:50%;background:#ed594d;box-shadow:0 1px 8px #000b,0 0 0 3px #ed594d30}
+.ff-range::-moz-range-thumb{width:14px;height:14px;border:3px solid #ffe4d7;border-radius:50%;background:#ed594d;box-shadow:0 1px 8px #000b}
+.ff-scale{display:flex;justify-content:space-between;color:#758397;font:10px ui-monospace,Consolas,monospace;margin-top:0}
+.ff-fire-control{margin-top:13px;padding:13px;border:1px solid #354253;border-radius:13px;background:#101722}
+.ff-fire-control .ff-setting-top{margin-bottom:8px}
+.ff-fire-control .ff-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#e2a94d 0%,#ffe08b var(--range-progress,50%),#45505e var(--range-progress,50%),#45505e 100%)}
+.ff-fire-control .ff-range::-moz-range-progress{background:linear-gradient(90deg,#e2a94d,#ffe08b)}
+.ff-fire-control .ff-range::-webkit-slider-thumb{background:#e9b85c;border-color:#fff0c9;box-shadow:0 1px 8px #000b,0 0 0 3px #e9b85c30}
+.ff-fire-control .ff-range::-moz-range-thumb{background:#e9b85c;border-color:#fff0c9}
+.ff-subnote{font-size:10.5px;color:var(--muted);margin:8px 0 0}
+@media(max-width:520px){.ff-sensitivity-list{grid-template-columns:1fr}.ff-setting{padding:11px 12px 8px}}
+.hint{font-size:10.5px;color:var(--muted);margin-top:5px;display:block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1px solid #364253;border-radius:10px;background:#101722;color:#b4c0cf;padding:10px 5px;font-size:11.5px;font-weight:750}
+.seg button.active{background:#412127;border-color:#ef625f;color:#ffaaa5}
+.mode button{padding:11px 6px}
+.mode-guide{margin:10px 0 4px;padding:12px;border:1px solid #354253;border-radius:12px;background:#101722}
+.mode-guide b{display:block;font-size:12px;margin-bottom:4px;color:#fff}
+.mode-guide span{display:block;color:var(--muted);font-size:11px}
+.check-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12px}
+.check-row:first-child{border-top:0}
+.check-row input{width:18px;height:18px;accent-color:var(--red)}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sens{background:#0c121b;border:1px solid #2b3849;border-radius:12px;padding:11px;min-width:0}
+.sens .name{font-size:11px;color:#c1cbd7}
+.sens strong{font:800 24px ui-monospace,Consolas,monospace;color:#ff7973;display:block;margin:3px 0}
+.sens small{font-size:10px;color:var(--muted)}
+.sens .adjust{display:flex;gap:5px;margin-top:7px}
+.sens .adjust button{flex:1;border:1px solid #364253;border-radius:7px;background:#1b2532;padding:5px;font-size:10px}
+.bar{height:6px;background:#293341;border-radius:10px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ad2f38,#ff7973);border-radius:10px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:500px}
+th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted);font-size:10px;text-transform:uppercase}
+td.num,th.num{text-align:center;font-family:ui-monospace,monospace}
+tr.current td{background:#3b242a}
+.saved{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:11px;padding:10px;background:#101722}
+.saved strong{font-size:12px;display:block}
+.saved small{color:var(--muted);font-size:10px}
+.saved-actions{display:flex;gap:5px}
+.saved-actions button{padding:6px 8px;font-size:10px}
+#dragCanvas{width:100%;height:330px;display:block;border:1px solid #354256;border-radius:14px;background:#0b1018;touch-action:none}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px}
+.metric{padding:9px;background:#0d131c;border:1px solid var(--line);border-radius:10px;text-align:center}
+.metric small{display:block;font-size:9px;color:var(--muted)}
+.metric b{display:block;font:700 14px ui-monospace,monospace;margin-top:4px}
+.react{height:105px;border-radius:13px;border:1px solid #435166;background:#1c2634;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;user-select:none}
+.react.ready{background:#51301a;border-color:#b87940}
+.react.go{background:#c92d32;border-color:#ff8f8b}
+.react b{font-size:15px}.react small{color:#c6d0dc;margin-top:4px}
+.react.go small{color:#fff}
+.link-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}
+.link-row:last-child{border:0}
+.link-row small{display:block;color:var(--muted);font-size:10px}
+details.guide{border:1px solid var(--line);border-radius:11px;background:#101722;padding:10px 12px;margin-top:9px}
+details.guide summary{font-size:12px;font-weight:750;cursor:pointer}
+details.guide p,details.guide li{font-size:11px;color:#b9c4d1}
+details.guide ol{padding-left:18px;margin-bottom:3px}
+.toast{position:fixed;left:50%;bottom:calc(78px + var(--safe-bottom));transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#252d39;border:1px solid #49566a;border-radius:99px;padding:10px 15px;font-size:12px;font-weight:700;z-index:100;transition:.2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.bottom{display:none}
+footer{text-align:center;color:#748397;font-size:10px;margin:22px 0 5px}
+@media(max-width:760px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .nav{display:none}
+  .bottom{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:40;bottom:0;left:0;right:0;padding-bottom:var(--safe-bottom);height:calc(62px + var(--safe-bottom));background:#0e131df2;border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+  .bottom button{border:0;background:transparent;color:var(--muted);font-size:9.5px;font-weight:750;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .bottom button.active{color:#ff8580}
+  .bottom button span{font-size:17px}
+  .span-6,.span-8,.span-4{grid-column:span 12}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:18px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top-inner{padding-left:12px;padding-right:12px}
+}
+@media(min-width:761px){.bottom{display:none}.nav{display:flex}}
+@media(max-width:370px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}.version{font-size:10px;padding:5px 7px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo">FF</div>
+      <div><b>FFVN SENSI LAB</b><small>DEVICE CHECK · AIM CALIBRATION</small></div>
+    </div>
+    <div class="top-actions">
+      <span class="version" id="topVersion">OB56 · 27/12/2026</span>
+      <button class="icon-btn" id="scanTopBtn" title="Quét lại thiết bị" aria-label="Quét lại thiết bị">⌕</button>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Điều hướng">
+    <button data-tab="device" class="active">📱 Thiết bị</button>
+    <button data-tab="test">🎯 Test vuốt</button>
+    <button data-tab="sensi">⚙️ Độ nhạy</button>
+    <button data-tab="sources">🔎 Đa nguồn</button>
+    <button data-tab="about">ℹ️ OB & Hướng dẫn</button>
+  </nav>
+</header>
+
+<div class="wrap">
+<main>
+  <section class="hero">
+    <div class="eyebrow">FREE FIRE VN · PERSONAL SENSITIVITY WORKBENCH</div>
+    <h1>Đo thiết bị. Test lực kéo.<br>Tạo cấu hình theo cách chơi.</h1>
+    <p>Ứng dụng kết hợp quét thông tin trình duyệt, nhập cài đặt Android/iOS, mô phỏng đường vuốt, tinh chỉnh độ nhạy và lưu nhiều hồ sơ. Các thông số độ nhạy là điểm bắt đầu để thử trong game, không phải cam kết auto-headshot.</p>
+    <div class="actions">
+      <button class="btn primary" id="scanBtn">⌕ Quét thiết bị</button>
+      <button class="btn secondary" id="makeBtn">✦ Tạo độ nhạy</button>
+      <button class="btn ghost" id="quickCopyBtn">Sao chép kết quả</button>
+    </div>
+  </section>
+
+  <!-- DEVICE -->
+  <section id="tab-device" class="tab active">
+    <div class="section-title"><span>01 / Phân tích thiết bị</span><span id="scanBadge">Chưa quét</span></div>
+    <div class="grid">
+      <div class="card span-8">
+        <div class="row-between">
+          <div><h2 id="deviceHeading">Thiết bị chưa được quét</h2><p class="sub" id="deviceSub">Chỉ đọc thông tin được trình duyệt cho phép.</p></div>
+          <span class="version">WEB API</span>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="osStat">—</strong><small>Hệ điều hành</small></div>
+          <div class="stat"><strong id="screenStat">—</strong><small>Màn hình logic</small></div>
+          <div class="stat"><strong id="dprStat">—</strong><small>Device Pixel Ratio</small></div>
+          <div class="stat"><strong id="touchStat">—</strong><small>Điểm chạm trình duyệt báo</small></div>
+          <div class="stat"><strong id="cpuStat">—</strong><small>Luồng CPU logic (nếu lộ)</small></div>
+          <div class="stat"><strong id="memStat">—</strong><small>RAM ước lượng (nếu lộ)</small></div>
+          <div class="stat"><strong id="gpuStat">—</strong><small>Renderer WebGL (nếu lộ)</small></div>
+          <div class="stat"><strong id="frameStat">—</strong><small>FPS trang web đo được</small></div>
+          <div class="stat"><strong id="networkStat">—</strong><small>Kết nối (nếu lộ)</small></div>
+          <div class="stat"><strong id="batteryStat">—</strong><small>Pin (nếu trình duyệt hỗ trợ)</small></div>
+        </div>
+        <div class="status" id="scanStatus">Nhấn “Quét thiết bị” để đọc dữ liệu trình duyệt.</div>
+      </div>
+      <div class="card span-4">
+        <h2>Điểm dữ liệu đã đọc</h2>
+        <p class="sub">Đếm số nhóm thông tin có sẵn, không phải điểm sức mạnh phần cứng.</p>
+        <div style="font-size:40px;font-weight:900;color:var(--red)" id="dataScore">0/10</div>
+        <div class="bar"><i id="dataBar" style="width:0%"></i></div>
+        <div class="notice" style="margin-top:12px">DPR không phải DPI Android. FPS đo bằng requestAnimationFrame không xác nhận tần số quét vật lý của màn hình.</div>
+      </div>
+    </div>
+
+    <div class="section-title">02 / Hồ sơ máy & cài đặt do bạn xác nhận</div>
+    <div class="card">
+      <div class="two">
+        <div class="field"><label for="deviceName">Tên thiết bị</label><input id="deviceName" type="text" value="" placeholder="Tự nhận diện khi quét hoặc nhập tên máy"></div>
+        <div class="field"><label for="brand">Hãng</label>
+          <select id="brand">
+            <option value="other" selected>Chưa xác định / Hãng khác</option><option value="samsung">Samsung</option><option value="xiaomi">Xiaomi / Redmi / POCO</option>
+            <option value="oppo">OPPO / Realme</option><option value="vivo">Vivo / iQOO</option>
+            <option value="oneplus">OnePlus</option><option value="gaming">ROG / RedMagic</option>
+            <option value="iphone">iPhone / iPad</option><option value="other">Android khác</option>
+          </select>
+        </div>
+        <div class="field"><label for="ram">RAM máy (tự chọn)</label>
+          <select id="ram"><option value="unknown" selected>Không rõ</option><option value="3">2–3 GB</option><option value="4">4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option><option value="12">12 GB trở lên</option></select>
+        </div>
+        <div class="field"><label for="hz">Tần số quét màn hình (theo thông số máy)</label>
+          <select id="hz"><option value="60">60 Hz</option><option value="90">90 Hz</option><option value="120">120 Hz</option><option value="144">144 Hz trở lên</option><option value="unknown" selected>Không rõ</option></select>
+        </div>
+        <div class="field"><label for="minWidth">Chiều rộng tối thiểu (DPI)</label><input id="minWidth" type="number" min="280" max="900" value="" placeholder="Nhập giá trị trên máy của bạn"><span class="hint">Nhập đúng số đang hiển thị tại Tùy chọn nhà phát triển → Chiều rộng tối thiểu. Không mặc định 449 cho mọi máy.</span></div>
+        <div class="field"><label for="hud">HUD / số ngón</label>
+          <select id="hud"><option value="2" selected>2 ngón</option><option value="3">3 ngón</option><option value="4">4 ngón</option><option value="5">5–6 ngón</option></select>
+        </div>
+        <div class="field"><label for="pointer">Tốc độ con trỏ (nếu dùng chuột)</label>
+          <select id="pointer"><option value="1">1 / 7 · Rất chậm</option><option value="2">2 / 7</option><option value="3">3 / 7</option><option value="4" selected>4 / 7 · Trung bình</option><option value="5">5 / 7</option><option value="6">6 / 7</option><option value="7">7 / 7 · Rất nhanh</option><option value="na">Không dùng</option></select>
+        </div>
+        <div class="field"><label for="hold">Hỗ trợ / Trễ chạm và giữ</label>
+          <select id="hold"><option value="short" selected>Ngắn</option><option value="medium">Trung bình</option><option value="long">Dài</option><option value="na">Không đổi / Không rõ</option></select>
+        </div>
+        <div class="field"><label for="anim">Tỉ lệ hoạt ảnh hệ thống (nếu đã chỉnh)</label>
+          <select id="anim"><option value="1">1.0x · Mặc định</option><option value="0.5" selected>0.5x</option><option value="0">Tắt</option><option value="na">Không rõ</option></select>
+        </div>
+        <div class="field"><label for="graphics">Đồ họa trong Free Fire VN</label>
+          <select id="graphics"><option value="smooth" selected>Mượt / Thấp</option><option value="standard">Thường</option><option value="high">Cao</option><option value="ultra">Siêu cao</option></select>
+        </div>
+        <div class="field"><label for="fps">FPS trong game</label>
+          <select id="fps"><option value="normal">Bình thường</option><option value="high" selected>Cao</option><option value="ultra">Cực cao (nếu có)</option><option value="unknown">Không rõ</option></select>
+        </div>
+      </div>
+      <div class="check-row"><span><b>Bóng đổ trong game</b><small class="hint">Tắt nếu ưu tiên độ ổn định khung hình.</small></span><input id="shadow" type="checkbox"></div>
+      <div class="notice warn">Trình duyệt không thể tự đọc hoặc tự đổi mục “Chiều rộng tối thiểu” trong Android. Hãy nhập giá trị bạn đang sử dụng trên điện thoại; ứng dụng chỉ lưu thông tin này, không tự thay đổi cài đặt hệ thống.</div>
+      <div id="deviceAdvice" class="notice" style="margin-top:10px">Nhập thông số máy để xem khuyến nghị hiển thị.</div>
+      <details class="guide">
+        <summary>Đường dẫn cài đặt Android (Samsung / Xiaomi / OPPO / Vivo)</summary>
+        <ol>
+          <li><b>Chiều rộng tối thiểu:</b> Cài đặt → Giới thiệu điện thoại → Thông tin phần mềm → chạm 7 lần vào Số hiệu bản tạo → Tùy chọn nhà phát triển → Chiều rộng nhỏ nhất. Tên mục có thể khác theo hãng.</li>
+          <li><b>Samsung - Chuột và bảng cảm ứng:</b> Cài đặt → Quản lý chung → Chuột và bảng cảm ứng. Tốc độ con trỏ chỉ liên quan chuột/con trỏ ngoài, không phải độ nhạy cảm ứng ngón tay.</li>
+          <li><b>Hỗ trợ / Trợ năng:</b> Cài đặt → Hỗ trợ/Trợ năng → Tương tác và thao tác → Trễ chạm và giữ. Đặt “Ngắn” nếu thao tác giữ bị trễ ngoài ý muốn.</li>
+          <li><b>Tỉ lệ hoạt ảnh:</b> Tùy chọn nhà phát triển → Tỉ lệ hình động cửa sổ / chuyển tiếp / thời lượng. Đây không phải bộ tăng FPS game.</li>
+        </ol>
+      </details>
+      <details class="guide">
+        <summary>Ghi chú iPhone / iPad</summary>
+        <p>iOS không có mục “Chiều rộng tối thiểu” tương đương Android. Giữ mặc định màn hình; AssistiveTouch và độ nhạy theo dõi chủ yếu dành cho con trỏ/hỗ trợ, không phải một nút tăng độ nhạy Free Fire.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- TOUCH TEST -->
+  <section id="tab-test" class="tab">
+    <div class="section-title">03 / Test cảm nhận vuốt tâm</div>
+    <div class="card">
+      <h2>Bài test đường kéo từ nút bắn lên vùng đầu</h2>
+      <p class="sub">Chạm trong vùng tròn phía dưới, vuốt lên và dừng tại bia. Thử ít nhất 5 lần với lực tay giống nhau.</p>
+      <canvas id="dragCanvas" width="600" height="330"></canvas>
+      <div class="metrics">
+        <div class="metric"><small>Số lần hợp lệ</small><b id="sampleCount">0</b></div>
+        <div class="metric"><small>Lệch dọc trung bình</small><b id="verticalError">—</b></div>
+        <div class="metric"><small>Lệch ngang TB</small><b id="horizontalError">—</b></div>
+        <div class="metric"><small>Tốc độ vuốt TB</small><b id="swipeSpeed">—</b></div>
+      </div>
+      <div id="feelVerdict" class="notice" style="margin-top:10px">Chưa có dữ liệu. Bài test này chỉ đo đường vuốt trên trang web, không đo cảm biến hoặc độ trễ phần cứng của điện thoại.</div>
+      <div class="actions">
+        <button class="btn secondary" id="clearSwipes">Xóa kết quả test</button>
+        <label style="font-size:11px;display:flex;align-items:center;gap:7px"><input type="checkbox" id="applyFeel" checked> Dùng hiệu chỉnh từ bài test</label>
+        <button class="btn primary" id="applyFeelBtn">Áp dụng & xem độ nhạy</button>
+      </div>
+    </div>
+    <div class="section-title">04 / Bài test phản xạ</div>
+    <div class="card">
+      <p class="sub">Chạm để bắt đầu, đợi vùng đổi đỏ rồi chạm lần nữa. Kết quả là thời gian phản ứng của người chơi + thiết bị + trình duyệt, không phải touch latency của màn hình.</p>
+      <div class="react" id="reactPad" role="button" tabindex="0"><b id="reactTitle">Chạm để bắt đầu</b><small id="reactSub">Đợi vùng chuyển đỏ rồi chạm nhanh.</small></div>
+      <div class="row-between" style="margin-top:10px"><span class="status">Lần gần nhất: <b id="reactLast">—</b></span><span class="status">Trung bình: <b id="reactAvg">—</b></span><button class="btn" id="resetReact">Đặt lại</button></div>
+    </div>
+  </section>
+
+  <!-- SENSITIVITY -->
+  <section id="tab-sensi" class="tab">
+    <div class="section-title">05 / Bộ tạo độ nhạy 0–200</div>
+    <div class="card">
+      <h2>Chọn phong cách chiến đấu</h2>
+      <p class="sub">Thuật toán ưu tiên phong cách, HUD và kết quả đường vuốt. RAM, DPR, DPI và GPU không tự động bị quy đổi thành độ nhạy vì không có công thức Garena công bố cho các thông số đó.</p>
+      <div class="seg mode" id="modeSeg">
+        <button data-mode="rank">🏆 Leo Rank</button><button data-mode="room">🎯 Bắn Phòng</button><button data-mode="hybrid" class="active">⚡ Tích hợp</button>
+      </div>
+      <div class="mode-guide" id="modeGuide" aria-live="polite"><b>⚡ Tích hợp · cân bằng</b><span>Kết hợp kiểm soát tâm và tốc độ kéo. Dùng làm cấu hình trung gian khi luân phiên nhiều kiểu giao tranh.</span></div>
+      <div class="two">
+        <div class="field"><label for="aim"><span>Ưu tiên kéo tâm</span><b id="aimVal">4/5</b></label><input id="aim" type="range" min="1" max="5" value="4"><span class="hint">Cao hơn: General / Red Dot nhạy hơn.</span></div>
+        <div class="field"><label for="steady"><span>Ưu tiên ổn định scope</span><b id="steadyVal">4/5</b></label><input id="steady" type="range" min="1" max="5" value="4"><span class="hint">Cao hơn: hạ nhẹ độ nhạy để kiểm soát.</span></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="weapon">Nhóm vũ khí ưu tiên</label>
+          <select id="weapon"><option value="all">Tất cả súng + súng tỉa</option><option value="rush">Shotgun / SMG</option><option value="rifle">AR / SMG</option><option value="sniper">Súng tỉa, ưu tiên ngắm mượt</option></select>
+        </div>
+        <div class="field"><label for="dragStyle">Cảm giác lực kéo</label>
+          <select id="dragStyle"><option value="short">Kéo ngắn</option><option value="normal" selected>Vừa tay</option><option value="long">Kéo dài</option></select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="calculateBtn">Tạo cấu hình đề xuất</button>
+        <button class="btn secondary" id="copyBtn">Sao chép độ nhạy</button>
+        <button class="btn ghost" id="resetTune">Về mức tính ban đầu</button>
+      </div>
+      <p class="status" id="profileReason">Cấu hình tích hợp · phù hợp làm điểm khởi đầu, sau đó kiểm tra trong sân tập.</p>
+    </div>
+    <div class="section-title">06 / Kết quả đề xuất <span id="profileTag">TÍCH HỢP</span></div>
+    <div class="card">
+      <div class="row-between" style="margin-bottom:10px">
+        <div><h2>Độ nhạy trong game</h2><p class="sub" style="margin:3px 0 0">Kéo trực tiếp từng thanh, giá trị thay đổi ngay khi bạn vuốt.</p></div>
+        <span class="version">0–200</span>
+      </div>
+      <div class="ff-sensitivity-list" id="results" aria-label="Các thanh chỉnh độ nhạy"></div>
+      <div class="ff-fire-control">
+        <div class="ff-setting-top">
+          <span class="ff-setting-name"><b>Kích thước nút bắn</b><small>Điều chỉnh riêng cho từng chế độ</small></span>
+          <output class="ff-value" id="fireSizeValue">48%</output>
+        </div>
+        <input id="fireSizeRange" class="ff-range" type="range" min="0" max="100" step="1" value="48" aria-label="Kích thước nút bắn" style="--range-progress:48%">
+        <div class="ff-scale"><span>1%</span><span>50%</span><span>100%</span></div>
+      </div>
+      <div class="two" style="margin-top:10px">
+        <div class="stat"><strong id="fireButton">48%</strong><small>Kích thước nút bắn đang chọn</small></div>
+        <div class="stat"><strong id="devicePreset">Chiều rộng tối thiểu — · HUD 2</strong><small>Thông tin thiết bị đã nhập</small></div>
+      </div>
+      <p class="ff-subnote">Các thanh chỉ tạo và lưu giá trị đề xuất. Để áp dụng trong game, hãy mở Free Fire và nhập các số này vào Cài đặt → Độ nhạy; kích thước nút bắn nằm trong phần Điều khiển / HUD.</p>
+      <div class="actions">
+        <button class="btn primary" id="saveProfile">Lưu hồ sơ</button>
+        <button class="btn secondary" id="exportPng">Xuất ảnh PNG</button>
+        <button class="btn ghost" id="shareLink">Chia sẻ cấu hình</button>
+      </div>
+      <div class="notice" style="margin-top:10px">Không có bộ số nào bảo đảm “full đỏ”. Nếu tâm vượt qua đầu, giảm General/Red Dot từng 2–4 điểm; nếu kéo chưa tới, tăng từng 2–4 điểm. Chỉ đổi một nhóm mỗi lượt test.</div>
+    </div>
+    <div class="section-title">07 / Tinh chỉnh sau khi vào sân tập</div>
+    <div class="card">
+      <div class="three">
+        <button class="btn" id="tuneUnder">Kéo chưa tới đầu<br>+4 General / RD</button>
+        <button class="btn" id="tuneOver">Tâm vượt đầu<br>−4 General / RD</button>
+        <button class="btn" id="tuneShake">Scope bị rung<br>−4 2X / 4X / SN</button>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="undoTune" disabled>↶ Hoàn tác</button>
+        <button class="btn ghost" id="clearFine">Xóa mọi tinh chỉnh</button>
+      </div>
+      <p class="hint">Các nút này chỉ thay đổi bản đề xuất hiển thị, không sửa thiết lập bên trong Free Fire.</p>
+    </div>
+    <div class="section-title">08 / So sánh 3 phong cách</div>
+    <div class="card table-wrap">
+      <table><thead><tr><th>Chế độ</th><th class="num">General</th><th class="num">Red Dot</th><th class="num">2X</th><th class="num">4X</th><th class="num">Sniper</th><th class="num">Free Look</th><th class="num">Nút bắn</th></tr></thead><tbody id="compareBody"></tbody></table>
+    </div>
+    <div class="section-title">09 / Hồ sơ lưu trên thiết bị</div>
+    <div class="card"><div id="savedList" class="stack"></div></div>
+  </section>
+
+  <!-- SOURCES -->
+  <section id="tab-sources" class="tab">
+    <div class="section-title">10 / Nghiên cứu đa nguồn</div>
+    <div class="card">
+      <h2>Nguồn chính thức và nguồn tham khảo</h2>
+      <p class="sub">Nguồn Garena dùng để xác nhận phiên bản / thay đổi game. Các trang cộng đồng chỉ để đọc cách chơi, không được coi là dữ liệu độ nhạy chính thức.</p>
+      <div class="link-row"><div><b>Garena Việt Nam · Tin tức</b><small>Danh sách thông báo và cập nhật chính thức</small></div><a href="https://ff.garena.com/vn/news/" target="_blank" rel="noopener">Mở ↗</a></div>
+      <div class="link-row"><div><b>Chi tiết bản cập nhật OB56</b><small>Garena Việt Nam · 10/12/2026</small></div><a href="https://ff.garena.com/vn/article/1759/" target="_blank" rel="noopener">Mở ↗</a></div>
+      <div class="link-row"><div><b>Chuyển sang ứng dụng Free Fire VN</b><small>Thông báo chính thức về việc hợp nhất tại Việt Nam</small></div><a href="https://ff.garena.com/vn/article/1734" target="_blank" rel="noopener">Mở ↗</a></div>
+      <div class="link-row"><div><b>Cashify · Sensitivity guide</b><small>Preset tham khảo cộng đồng, không phải preset Garena</small></div><a href="https://www.cashify.in/best-free-fire-max-sensitivity-settings" target="_blank" rel="noopener">Mở ↗</a></div>
+      <div class="link-row"><div><b>CellphoneS Sforum · Cách chỉnh độ nhạy</b><small>Hướng dẫn tiếng Việt, cần đối chiếu bản game hiện tại</small></div><a href="https://cellphones.com.vn/sforum/cach-chinh-do-nhay-free-fire-cho-auto-headshot" target="_blank" rel="noopener">Mở ↗</a></div>
+      <div class="field"><label for="searchDevice">Tìm cấu hình theo thiết bị</label><input id="searchDevice" type="text" placeholder="Samsung A71, 2 ngón, súng tỉa..."></div>
+      <div class="actions"><a class="btn secondary" id="googleSearch" target="_blank" rel="noopener" href="https://www.google.com/search?q=Free+Fire+VN+OB56+do+nhay">Google Search ↗</a><a class="btn secondary" id="youtubeSearch" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Free+Fire+VN+OB56+sensitivity">YouTube test ↗</a></div>
+    </div>
+  </section>
+
+  <!-- ABOUT / OB -->
+  <section id="tab-about" class="tab">
+    <div class="section-title">11 / Phiên bản Free Fire VN</div>
+    <div class="card">
+      <div class="row-between"><h2 id="obTitle">OB56 · Lễ Hội Tuyết: Hừng Đông</h2><span class="version">ĐANG GHI NHẬN</span></div>
+      <p class="sub" id="obMeta">Garena đăng chi tiết phiên bản: 10/12/2026 · kiểm tra 27/12/2026.</p>
+      <div class="notice ok">OB56 đang là bản cập nhật chi tiết mới nhất được liệt kê trên trang tin Garena Việt Nam tại lần kiểm tra 27/12/2026. Chưa hiển thị ngày phát hành OB57 đã được Garena xác nhận.</div>
+      <h3 style="margin-top:15px">Điểm cần lưu ý trong OB56</h3>
+      <ul style="padding-left:18px;color:#c2ccd8;font-size:12px">
+        <li>Chim Cú Tuyết, khu vực Lâu Đài Tuyết và các nội dung mùa đông.</li>
+        <li>Nhân vật mới Frey; A124 và Steffie được làm lại.</li>
+        <li>Thay đổi vật phẩm / vũ khí và điều chỉnh chế độ Tử Chiến, phòng tùy chỉnh.</li>
+        <li>Vũ khí cận chiến không còn chặn được đạn súng ngắm, theo ghi chú phiên bản OB56.</li>
+      </ul>
+      <div class="notice warn" style="margin-top:12px">Garena thông báo từ 01/01/2027, trải nghiệm tại Việt Nam sẽ được hợp nhất trên ứng dụng Free Fire VN; HUD không tự động chuyển. Hãy tải thiết lập HUD lên đám mây và kiểm tra liên kết tài khoản theo hướng dẫn chính thức trước khi chuyển.</div>
+      <div class="actions"><a class="btn primary" href="https://ff.garena.com/vn/article/1759/" target="_blank" rel="noopener">Đọc patch notes OB56 ↗</a><a class="btn secondary" href="https://ff.garena.com/vn/article/1734" target="_blank" rel="noopener">Đọc thông báo Free Fire VN ↗</a></div>
+    </div>
+    <div class="section-title">12 / Nhập gói dữ liệu cập nhật</div>
+    <div class="card">
+      <p class="sub">Có thể nhập JSON để thay nhãn phiên bản và ghi chú. Gói nhập không thể tự xác minh tính đúng sai, vì vậy chỉ dùng dữ liệu từ nguồn đáng tin cậy.</p>
+      <div class="field"><label for="obJson">Dán gói JSON</label><textarea id="obJson" rows="7" style="width:100%;background:#0d131d;border:1px solid #374456;border-radius:10px;padding:10px;color:var(--text)" placeholder='{"version":"OB57","title":"Tên bản cập nhật","verifiedDate":"DD/MM/YYYY","highlights":["Ghi chú 1"]}'></textarea></div>
+      <div class="actions"><button class="btn primary" id="importOb">Nạp gói JSON</button><button class="btn secondary" id="exportOb">Xuất JSON cấu hình</button><button class="btn ghost" id="resetOb">Khôi phục OB56</button></div>
+      <div id="obStatus" class="status">Chưa có gói cập nhật do người dùng nhập.</div>
+    </div>
+  </section>
+</main>
+<footer>FFVN Sensi Lab · Công cụ tham khảo độc lập, không liên kết hoặc được Garena chứng nhận. Cấu hình được lưu cục bộ trên trình duyệt.</footer>
+</div>
+
+<nav class="bottom" aria-label="Điều hướng nhanh">
+  <button data-tab="device" class="active"><span>📱</span>Máy</button>
+  <button data-tab="test"><span>🎯</span>Test</button>
+  <button data-tab="sensi"><span>⚙️</span>Độ nhạy</button>
+  <button data-tab="sources"><span>🔎</span>Nguồn</button>
+  <button data-tab="about"><span>ℹ️</span>OB</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const STORE_KEY = "ffvn_sensi_lab_v2";
+const SAVE_KEY = "ffvn_sensi_profiles_v2";
+const DEFAULT_OB = {
+  version:"OB56",
+  title:"Lễ Hội Tuyết: Hừng Đông",
+  verifiedDate:"27/12/2026",
+  patchDate:"10/12/2026",
+  highlights:[
+    "Đây là dữ liệu phiên bản hiện tại được đối chiếu từ danh sách tin Garena Việt Nam tại ngày 27/12/2026.",
+    "Chưa có ngày phát hành OB57 được Garena xác nhận trong trang tin đã kiểm tra."
+  ]
+};
+const BASE = {
+  // Rank: dịu hơn ở General/Red Dot, scope ổn định hơn.
+  rank:[174,170,156,142,86,125],
+  // Phòng: phản hồi nhanh hơn ở General/Red Dot và các scope gần.
+  room:[193,189,168,150,82,143],
+  hybrid:[184,180,162,145,86,134]
+};
+const MODE_GUIDE = {
+  rank:{title:"🏆 Leo Rank · kéo nhẹ, kiểm soát tâm",body:"Ưu tiên General / Red Dot dễ ghìm và dễ dừng ở vùng đầu. Scope dịu hơn để giữ tâm ổn định trong giao tranh kéo dài. Nút bắn tham khảo nhỏ hơn một chút để dễ kiểm soát."},
+  room:{title:"🎯 Bắn Phòng · kéo nhanh, thao tác gọn",body:"Ưu tiên phản hồi nhanh khi kéo nút bắn và đổi hướng tâm. General / Red Dot cao hơn để thử các pha kéo nhanh ở cự ly gần. Cần vuốt có kiểm soát để tránh kéo quá đầu."},
+  hybrid:{title:"⚡ Tích hợp · cân bằng",body:"Kết hợp kiểm soát tâm và tốc độ kéo. Dùng làm cấu hình trung gian khi luân phiên nhiều kiểu giao tranh."}
+};
+const MODE_LABEL = {rank:"Leo Rank",room:"Bắn Phòng",hybrid:"Tích hợp"};
+const SLIDERS = [
+  ["General","Nhìn xung quanh"],
+  ["Red Dot","Ống ngắm chấm đỏ"],
+  ["2X Scope","Ống ngắm 2X"],
+  ["4X Scope","Ống ngắm 4X"],
+  ["Sniper Scope","Ống ngắm súng tỉa"],
+  ["Free Look","Nhìn tự do"]
+];
+const DEFAULTS = {
+  mode:"hybrid",aim:4,steady:4,weapon:"all",dragStyle:"normal",hud:"2",
+  deviceName:"",brand:"other",ram:"unknown",hz:"unknown",minWidth:"",
+  pointer:"4",hold:"short",anim:"0.5",graphics:"smooth",fps:"high",shadow:false,
+  applyFeel:true,feelOffset:[0,0,0,0,0,0],fine:[0,0,0,0,0,0],
+  fineByMode:{rank:[0,0,0,0,0,0],room:[0,0,0,0,0,0],hybrid:[0,0,0,0,0,0]},
+  fireSizeByMode:{rank:null,room:null,hybrid:null},
+  modeTuning:{rank:{aim:4,steady:4},room:{aim:4,steady:4},hybrid:{aim:4,steady:4}},history:[],
+  os:"Android", lastScan:null, ob:DEFAULT_OB
+};
+function loadState(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+    if(!raw||typeof raw!=="object")return structuredCopy(DEFAULTS);
+    const migrated={...raw};
+    if(migrated.deviceName==="Samsung Galaxy A71"&&migrated.brand==="samsung"&&migrated.dpi==="449"&&migrated.hz==="60"){migrated.deviceName="";migrated.brand="other";migrated.dpi="";migrated.hz="unknown";}
+    if(!migrated.minWidth && migrated.dpi) migrated.minWidth=String(migrated.dpi);
+    delete migrated.dpi;
+    return {...structuredCopy(DEFAULTS),...migrated,
+      feelOffset:Array.isArray(raw.feelOffset)?raw.feelOffset.slice(0,6):[0,0,0,0,0,0],
+      fine:Array.isArray(raw.fine)?raw.fine.slice(0,6):[0,0,0,0,0,0],
+      fineByMode:raw.fineByMode&&typeof raw.fineByMode==="object"?{
+        rank:Array.isArray(raw.fineByMode.rank)?raw.fineByMode.rank.slice(0,6):[0,0,0,0,0,0],
+        room:Array.isArray(raw.fineByMode.room)?raw.fineByMode.room.slice(0,6):[0,0,0,0,0,0],
+        hybrid:Array.isArray(raw.fineByMode.hybrid)?raw.fineByMode.hybrid.slice(0,6):[0,0,0,0,0,0]
+      }:{rank:[0,0,0,0,0,0],room:[0,0,0,0,0,0],hybrid:Array.isArray(raw.fine)?raw.fine.slice(0,6):[0,0,0,0,0,0]},
+      fireSizeByMode:raw.fireSizeByMode&&typeof raw.fireSizeByMode==="object"?{
+        rank:Number.isFinite(Number(raw.fireSizeByMode.rank))&&raw.fireSizeByMode.rank!==null?clamp(raw.fireSizeByMode.rank,0,100):null,
+        room:Number.isFinite(Number(raw.fireSizeByMode.room))&&raw.fireSizeByMode.room!==null?clamp(raw.fireSizeByMode.room,0,100):null,
+        hybrid:Number.isFinite(Number(raw.fireSizeByMode.hybrid))&&raw.fireSizeByMode.hybrid!==null?clamp(raw.fireSizeByMode.hybrid,0,100):null
+      }:{rank:null,room:null,hybrid:null},
+      modeTuning:raw.modeTuning&&typeof raw.modeTuning==="object"?{
+        rank:{aim:clamp(raw.modeTuning.rank?.aim??4,1,5),steady:clamp(raw.modeTuning.rank?.steady??4,1,5)},
+        room:{aim:clamp(raw.modeTuning.room?.aim??4,1,5),steady:clamp(raw.modeTuning.room?.steady??4,1,5)},
+        hybrid:{aim:clamp(raw.modeTuning.hybrid?.aim??(raw.mode==="hybrid"?raw.aim:4),1,5),steady:clamp(raw.modeTuning.hybrid?.steady??(raw.mode==="hybrid"?raw.steady:4),1,5)}
+      }:{rank:{aim:4,steady:4},room:{aim:4,steady:4},hybrid:{aim:clamp(raw.mode==="hybrid"?(raw.aim??4):4,1,5),steady:clamp(raw.mode==="hybrid"?(raw.steady??4):4,1,5)}},
+      history:Array.isArray(raw.history)?raw.history.slice(-20):[],
+      ob:raw.ob&&typeof raw.ob==="object"?{...DEFAULT_OB,...raw.ob}:structuredCopy(DEFAULT_OB)
+    };
+  }catch{return structuredCopy(DEFAULTS)}
+}
+function structuredCopy(v){return JSON.parse(JSON.stringify(v))}
+let state=loadState();
+let saved=[];
+try{const v=JSON.parse(localStorage.getItem(SAVE_KEY)||"[]");if(Array.isArray(v))saved=v.slice(0,20)}catch{}
+let currentValues=null;
+let scanBusy=false;
+let toastTimer=0;
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch{}}
+function toast(msg){
+  const el=$("toast");el.textContent=msg;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+}
+function clamp(n,min=0,max=200){return Math.max(min,Math.min(max,Math.round(Number(n)||0)))}
+function copyText(value,msg="Đã sao chép"){
+  const fallback=()=>{
+    const t=document.createElement("textarea");t.value=value;t.style.position="fixed";t.style.opacity="0";
+    document.body.appendChild(t);t.select();
+    let ok=false;try{ok=document.execCommand("copy")}catch{}
+    t.remove();toast(ok?msg:"Không thể sao chép tự động. Hãy sao chép thủ công.");
+  };
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(value).then(()=>toast(msg)).catch(fallback);
+  }else fallback();
+}
+function switchTab(id){
+  document.querySelectorAll(".tab").forEach(el=>el.classList.toggle("active",el.id==="tab-"+id));
+  document.querySelectorAll("[data-tab]").forEach(el=>el.classList.toggle("active",el.dataset.tab===id));
+  if(id==="test")setTimeout(resizeCanvas,40);
+  if(id==="sensi")renderSensitivity();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-tab]").forEach(el=>el.addEventListener("click",()=>switchTab(el.dataset.tab)));
+
+function detectOs(ua){
+  if(/Android/i.test(ua))return"Android";
+  if(/iPhone|iPad|iPod/i.test(ua)||(/MacIntel/.test(navigator.platform||"")&&navigator.maxTouchPoints>1))return"iOS/iPadOS";
+  if(/Windows/i.test(ua))return"Windows";
+  if(/Mac OS|Macintosh/i.test(ua))return"macOS";
+  return"Không xác định";
+}
+function detectModel(ua){
+  if(/SM-A715[A-Z0-9]*/i.test(ua))return"Samsung Galaxy A71 (SM-A715)";
+  if(/SM-A716[A-Z0-9]*/i.test(ua))return"Samsung Galaxy A71 5G (SM-A716)";
+  if(/SM-/i.test(ua))return"Samsung Galaxy (model bị trình duyệt ẩn)";
+  if(/Redmi/i.test(ua))return"Xiaomi / Redmi (model chưa rõ)";
+  if(/POCO/i.test(ua))return"POCO (model chưa rõ)";
+  if(/CPH/i.test(ua))return"OPPO (model chưa rõ)";
+  if(/V\d{4}/i.test(ua))return"Vivo (model chưa rõ)";
+  if(/iPhone/i.test(ua))return"iPhone (chưa rõ đời máy)";
+  if(/iPad/i.test(ua)||(/MacIntel/.test(navigator.platform||"")&&navigator.maxTouchPoints>1))return"iPad (chưa rõ đời máy)";
+  if(/Android/i.test(ua))return"Thiết bị Android (model bị ẩn)";
+  return"Thiết bị chưa nhận diện";
+}
+function getGpu(){
+  try{
+    const c=document.createElement("canvas"),gl=c.getContext("webgl")||c.getContext("experimental-webgl");
+    if(!gl)return"WebGL không khả dụng";
+    const ext=gl.getExtension("WEBGL_debug_renderer_info");
+    const name=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
+    return String(name||"WebGL renderer").replace(/\s+/g," ").slice(0,70);
+  }catch{return"Không đọc được"}
+}
+function measureWebFrames(ms=900){
+  return new Promise(resolve=>{
+    const samples=[];let last=0,start=0;
+    function step(now){
+      if(!start){start=now;last=now}
+      else{const dt=now-last;last=now;if(dt>1&&dt<100)samples.push(dt)}
+      if(now-start<ms){requestAnimationFrame(step);return}
+      if(samples.length<5){resolve({fps:null,jitter:null});return}
+      const sorted=[...samples].sort((a,b)=>a-b);
+      const trim=Math.floor(sorted.length*.1);
+      const core=sorted.slice(trim,Math.max(trim+1,sorted.length-trim));
+      const avg=core.reduce((a,b)=>a+b,0)/core.length;
+      const variance=core.reduce((a,b)=>a+(b-avg)**2,0)/core.length;
+      resolve({fps:Math.round(1000/avg),jitter:Math.sqrt(variance).toFixed(1)});
+    }
+    requestAnimationFrame(step);
+  });
+}
+async function readBattery(){
+  if(!navigator.getBattery)return null;
+  try{const b=await navigator.getBattery();return {pct:Math.round(b.level*100),charging:b.charging}}catch{return null}
+}
+async function scanDevice(){
+  if(scanBusy)return;scanBusy=true;
+  $("scanBtn").disabled=true;$("scanTopBtn").disabled=true;$("scanBadge").textContent="Đang quét...";
+  $("scanStatus").textContent="Đang kiểm tra Web API, renderer và nhịp khung hình của trang...";
+  const ua=navigator.userAgent||"",os=detectOs(ua),model=detectModel(ua);
+  let modelFromHints="";
+  try{
+    if(navigator.userAgentData?.getHighEntropyValues){
+      const hints=await navigator.userAgentData.getHighEntropyValues(["model"]);
+      if(hints.model)modelFromHints=hints.model;
+    }
+  }catch{}
+  state.os=os;
+  if(modelFromHints)state.deviceName=modelFromHints;
+  else if(model!=="Thiết bị chưa nhận diện")state.deviceName=model;
+  else if(!state.deviceName.trim())state.deviceName=model;
+  if(os==="iOS/iPadOS")state.brand="iphone";
+  else if(/SM-|Samsung/i.test(ua))state.brand="samsung";
+  else if(/POCO|Redmi|Xiaomi/i.test(ua))state.brand="xiaomi";
+  else if(/CPH|OPPO|Realme|RMX/i.test(ua))state.brand="oppo";
+  else if(/Vivo|iQOO|V\d{4}/i.test(ua))state.brand="vivo";
+  else if(/OnePlus/i.test(ua))state.brand="oneplus";
+  syncFormFromState();
+  const w=screen.width||0,h=screen.height||0,dpr=window.devicePixelRatio||1;
+  const cores=navigator.hardwareConcurrency||null;
+  const memory=navigator.deviceMemory||null;
+  const touch=("maxTouchPoints"in navigator)?navigator.maxTouchPoints:null;
+  const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  const net=conn?(conn.effectiveType||conn.type||"Có API"):"Không lộ";
+  const gpu=getGpu();
+  const [frame,battery]=await Promise.all([measureWebFrames(),readBattery()]);
+  $("osStat").textContent=os;
+  $("screenStat").textContent=`${w} × ${h}`;
+  $("dprStat").textContent=`${Number(dpr).toFixed(2)}×`;
+  $("touchStat").textContent=touch===null?"Không rõ":String(touch);
+  $("cpuStat").textContent=cores?`${cores} luồng`:"Không lộ";
+  $("memStat").textContent=memory?`≈${memory} GB`:"Không lộ";
+  $("gpuStat").textContent=gpu;
+  $("frameStat").textContent=frame.fps?`~${frame.fps} FPS`:"Không đo được";
+  $("networkStat").textContent=net;
+  $("batteryStat").textContent=battery?`${battery.pct}%${battery.charging?" · đang sạc":""}`:"Không hỗ trợ";
+  $("deviceHeading").textContent=state.deviceName||model;
+  $("deviceSub").textContent=`${os}${modelFromHints?` · Model hint: ${modelFromHints}`:""} · ${w}×${h} · DPR ${Number(dpr).toFixed(2)}`;
+  const values=[os,w&&h,dpr,touch!==null,cores,memory,gpu!=="Không đọc được",frame.fps!==null,net!=="Không lộ",battery!==null];
+  const n=values.filter(Boolean).length;
+  $("dataScore").textContent=`${n}/10`;$("dataBar").style.width=`${n*10}%`;
+  $("scanBadge").textContent="Đã quét";
+  $("scanStatus").textContent="Hoàn tất. FPS web chỉ đo nhịp vẽ của tab hiện tại, không xác nhận Hz màn hình hay FPS trong Free Fire.";
+  state.lastScan={os,w,h,dpr,cores,memory,touch,gpu,frame,battery,at:new Date().toISOString()};
+  saveState();renderDeviceAdvice();
+  $("scanBtn").disabled=false;$("scanTopBtn").disabled=false;scanBusy=false;
+}
+function renderDeviceAdvice(){
+  const ram=state.ram==="unknown"?null:Number(state.ram);
+  const gfx=state.graphics;
+  let msg="Giữ FPS ổn định là ưu tiên. Hãy đóng ứng dụng nền, tránh vừa sạc vừa chơi khi máy nóng và thử trong sân tập.";
+  if(ram!==null&&ram<=4&&["high","ultra"].includes(gfx))msg="RAM bạn chọn ở mức thấp trong khi đồ họa đặt cao. Thử Mượt/Thường và tắt bóng để giảm nguy cơ tụt FPS.";
+  else if(state.hz==="60"&&state.fps==="ultra")msg="Máy được chọn 60Hz; chọn FPS trong game ở mức thiết bị hỗ trợ. Không cố bật mức vượt khả năng máy.";
+  else if(state.shadow)msg="Nếu có tụt FPS hoặc nóng, thử tắt bóng đổ rồi so sánh trong cùng một khu vực.";
+  $("deviceAdvice").textContent=msg;
+}
+function syncFormFromState(){
+  ["deviceName","brand","ram","hz","minWidth","hud","pointer","hold","anim","graphics","fps","shadow"].forEach(id=>{
+    const el=$(id);if(!el)return;
+    const key=id==="deviceName"?"deviceName":id;
+    if(el.type==="checkbox")el.checked=!!state[key];
+    else if(state[key]!==undefined)el.value=String(state[key]);
+  });
+}
+function syncStateFromForm(){
+  ["deviceName","brand","ram","hz","minWidth","hud","pointer","hold","anim","graphics","fps"].forEach(id=>state[id]=$(id).value);
+  state.shadow=$("shadow").checked;
+  state.hud=String(state.hud);state.aim=Number(state.aim);state.steady=Number(state.steady);
+  saveState();renderDeviceAdvice();renderSensitivity();
+}
+["deviceName","brand","ram","hz","minWidth","hud","pointer","hold","anim","graphics","fps","shadow"].forEach(id=>{
+  $(id).addEventListener(id==="deviceName"?"input":"change",syncStateFromForm);
+});
+
+function computeProfile(mode=state.mode,withFine=true){
+  const v=[...BASE[mode]];
+  const modeTune=state.modeTuning?.[mode]||{aim:state.aim,steady:state.steady};
+  const aim=Number(modeTune.aim)||3,steady=Number(modeTune.steady)||3;
+  const a=(aim-3)*3,s=(steady-3)*2;
+  v[0]+=a-s;v[1]+=a-s;v[2]+=Math.round(a*.45)-Math.round(s*.8);v[3]-=s;v[4]-=Math.round(s*.5);
+  let fire=mode==="room"?46:mode==="rank"?50:48;
+  if(state.weapon==="rush"){v[0]+=5;v[1]+=5;v[2]+=2;v[4]-=3;fire+=1}
+  if(state.weapon==="rifle"){v[1]+=2;v[2]+=3;v[3]+=1}
+  if(state.weapon==="sniper"){v[0]-=2;v[1]-=3;v[2]-=2;v[3]-=4;v[4]-=5;fire-=1}
+  const fingers=Number(state.hud)||2;
+  if(fingers===2){v[0]+=1;v[1]+=1;fire+=1}
+  if(fingers===4){v[0]-=2;v[1]-=1;fire-=1}
+  if(fingers>=5){v[0]-=3;v[1]-=2;fire-=2}
+  if(state.dragStyle==="short"){v[0]+=4;v[1]+=4;v[2]+=2;fire-=1}
+  if(state.dragStyle==="long"){v[0]-=4;v[1]-=3;v[2]-=2;fire+=1}
+  if(state.applyFeel&&state.feelOffset?.length===6)v.forEach((_,i)=>v[i]+=Number(state.feelOffset[i]||0));
+  const modeFine=state.fineByMode?.[mode]||state.fine||[0,0,0,0,0,0];
+  if(withFine&&mode===state.mode&&modeFine.length===6)v.forEach((_,i)=>v[i]+=Number(modeFine[i]||0));
+  if(mode==="rank")fire-=2;
+  if(mode==="room")fire+=2;
+  const fireOverride=state.fireSizeByMode?.[mode];
+  return {values:v.map(x=>clamp(x)),fireButton:fireOverride===null||fireOverride===undefined?clamp(fire,40,60):clamp(fireOverride,0,100),mode};
+}
+function renderSensitivity(){
+  const tune=state.modeTuning?.[state.mode]||{aim:4,steady:4};
+  state.aim=tune.aim;state.steady=tune.steady;
+  $("aimVal").textContent=`${state.aim}/5`;$("steadyVal").textContent=`${state.steady}/5`;
+  $("aim").value=state.aim;$("steady").value=state.steady;
+  document.querySelectorAll("#modeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.mode===state.mode));
+  const guide=MODE_GUIDE[state.mode]||MODE_GUIDE.hybrid;
+  $("modeGuide").innerHTML=`<b>${guide.title}</b><span>${guide.body}</span>`;
+  const result=computeProfile(state.mode);currentValues=result.values;
+  $("profileTag").textContent=MODE_LABEL[state.mode].toUpperCase();
+  $("results").innerHTML=result.values.map((n,i)=>`
+    <div class="ff-setting">
+      <div class="ff-setting-top">
+        <span class="ff-setting-name"><b>${SLIDERS[i][0]}</b><small>${SLIDERS[i][1]}</small></span>
+        <output class="ff-value" id="sensiValue${i}" for="sensiRange${i}">${n}</output>
+      </div>
+      <input class="ff-range" id="sensiRange${i}" type="range" min="0" max="200" step="1" value="${n}" data-sensi="${i}" aria-label="${SLIDERS[i][0]}" style="--range-progress:${n/2}%">
+      <div class="ff-scale"><span>0</span><span>100</span><span>200</span></div>
+    </div>`).join("");
+  $("fireButton").textContent=`${result.fireButton}%`;
+  $("fireSizeValue").textContent=`${result.fireButton}%`;
+  $("fireSizeRange").value=result.fireButton;
+  $("fireSizeRange").style.setProperty("--range-progress",`${result.fireButton}%`);
+  $("devicePreset").textContent=`${state.brand==="iphone"?"iOS":("Chiều rộng tối thiểu "+(state.minWidth||"—"))} · HUD ${state.hud}`;
+  const weaponLabel={all:"Tất cả súng + súng tỉa",rush:"Shotgun / SMG",rifle:"AR / SMG",sniper:"Ưu tiên súng tỉa"}[state.weapon];
+  $("profileReason").textContent=`${MODE_LABEL[state.mode]} · ${weaponLabel} · HUD ${state.hud} ngón · ưu tiên kéo tâm ${state.aim}/5 · ổn định ${state.steady}/5. Chiều rộng tối thiểu chỉ lưu làm thông tin, không tự quy đổi ra độ nhạy.`;
+  let rangeEditStarted=false;
+  const captureRangeHistory=()=>{
+    if(rangeEditStarted)return;
+    state.history.push({mode:state.mode,values:[...activeFine()],fireSize:state.fireSizeByMode?.[state.mode]??null});
+    if(state.history.length>20)state.history.shift();
+    rangeEditStarted=true;
+  };
+  $("results").querySelectorAll("[data-sensi]").forEach(input=>{
+    input.addEventListener("pointerdown",captureRangeHistory,{passive:true});
+    input.addEventListener("keydown",captureRangeHistory);
+    input.addEventListener("input",()=>{
+      captureRangeHistory();
+      const i=Number(input.dataset.sensi),target=clamp(input.value,0,200);
+      const base=computeProfile(state.mode,false).values[i];
+      activeFine()[i]=target-base;
+      input.value=target;
+      input.style.setProperty("--range-progress",`${target/2}%`);
+      $("sensiValue"+i).textContent=String(target);
+      currentValues=computeProfile(state.mode).values;
+      saveState();
+      $("undoTune").disabled=!state.history.length;
+    });
+    input.addEventListener("change",()=>{rangeEditStarted=false;renderSensitivity()});
+  });
+  const body=$("compareBody");
+  body.innerHTML=["rank","room","hybrid"].map(m=>{
+    const current=m===state.mode,p=computeProfile(m,current);
+    return `<tr class="${current?"current":""}"><td>${MODE_LABEL[m]}${current?" ★":""}</td>${p.values.map(x=>`<td class="num">${x}</td>`).join("")}<td class="num">${p.fireButton}%</td></tr>`;
+  }).join("");
+  renderSaved();
+}
+let fireRangeEditStarted=false;
+function captureFireRangeHistory(){
+  if(fireRangeEditStarted)return;
+  state.history.push({mode:state.mode,values:[...activeFine()],fireSize:state.fireSizeByMode?.[state.mode]??null});
+  if(state.history.length>20)state.history.shift();
+  fireRangeEditStarted=true;
+}
+$("fireSizeRange").addEventListener("pointerdown",captureFireRangeHistory,{passive:true});
+$("fireSizeRange").addEventListener("keydown",captureFireRangeHistory);
+$("fireSizeRange").addEventListener("input",e=>{
+  captureFireRangeHistory();
+  const n=clamp(e.target.value,0,100);
+  state.fireSizeByMode[state.mode]=n;
+  e.target.style.setProperty("--range-progress",`${n}%`);
+  $("fireSizeValue").textContent=`${n}%`;
+  $("fireButton").textContent=`${n}%`;
+  const currentRow=$("compareBody").querySelector("tr.current td:last-child");
+  if(currentRow)currentRow.textContent=`${n}%`;
+  saveState();
+  $("undoTune").disabled=!state.history.length;
+});
+$("fireSizeRange").addEventListener("change",()=>{fireRangeEditStarted=false;renderSensitivity()});
+function activeFine(){
+  if(!state.fineByMode)state.fineByMode={rank:[0,0,0,0,0,0],room:[0,0,0,0,0,0],hybrid:[0,0,0,0,0,0]};
+  if(!Array.isArray(state.fineByMode[state.mode]))state.fineByMode[state.mode]=[0,0,0,0,0,0];
+  return state.fineByMode[state.mode];
+}
+function pushFine(index,step){
+  state.history.push({mode:state.mode,values:[...activeFine()]});if(state.history.length>20)state.history.shift();
+  const fine=activeFine();fine[index]=(fine[index]||0)+step;saveState();renderSensitivity();
+}
+function pushMultiFine(delta){
+  state.history.push({mode:state.mode,values:[...activeFine()]});if(state.history.length>20)state.history.shift();
+  state.fineByMode[state.mode]=activeFine().map((x,i)=>x+(delta[i]||0));saveState();renderSensitivity();
+}
+function resetFine(){state.fineByMode[state.mode]=[0,0,0,0,0,0];state.fireSizeByMode[state.mode]=null;state.history=[];saveState();renderSensitivity()}
+$("modeSeg").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+  state.mode=b.dataset.mode;
+  const tune=state.modeTuning[state.mode]||{aim:4,steady:4};state.aim=tune.aim;state.steady=tune.steady;
+  saveState();renderSensitivity();
+}));
+$("aim").addEventListener("input",e=>{state.aim=Number(e.target.value);state.modeTuning[state.mode].aim=state.aim;saveState();renderSensitivity()});
+$("steady").addEventListener("input",e=>{state.steady=Number(e.target.value);state.modeTuning[state.mode].steady=state.steady;saveState();renderSensitivity()});
+["weapon","dragStyle"].forEach(id=>$(id).addEventListener("change",e=>{state[id]=e.target.value;saveState();renderSensitivity()}));
+$("calculateBtn").addEventListener("click",()=>{renderSensitivity();toast("Đã tạo cấu hình từ hồ sơ hiện tại")});
+$("makeBtn").addEventListener("click",()=>{renderSensitivity();switchTab("sensi")});
+$("resetTune").addEventListener("click",resetFine);
+$("clearFine").addEventListener("click",resetFine);
+$("tuneUnder").addEventListener("click",()=>{pushMultiFine([4,4,0,0,0,0]);toast("Đã tăng General / Red Dot 4 điểm")});
+$("tuneOver").addEventListener("click",()=>{pushMultiFine([-4,-4,0,0,0,0]);toast("Đã giảm General / Red Dot 4 điểm")});
+$("tuneShake").addEventListener("click",()=>{pushMultiFine([0,0,-4,-4,-4,0]);toast("Đã giảm các scope 4 điểm")});
+$("undoTune").addEventListener("click",()=>{
+  if(!state.history.length)return;
+  const previous=state.history.pop();
+  if(Array.isArray(previous))state.fineByMode[state.mode]=previous;
+  else if(previous&&previous.mode&&Array.isArray(previous.values)){
+    state.fineByMode[previous.mode]=previous.values;
+    if(Object.prototype.hasOwnProperty.call(previous,"fireSize"))state.fireSizeByMode[previous.mode]=previous.fireSize;
+  }
+  saveState();renderSensitivity();toast("Đã hoàn tác lần tinh chỉnh gần nhất");
+});
+$("applyFeel").addEventListener("change",e=>{state.applyFeel=e.target.checked;saveState();renderSensitivity()});
+$("quickCopyBtn").addEventListener("click",()=>copyText(buildText(),"Đã chép độ nhạy"));
+function buildText(){
+  const r=computeProfile(state.mode);
+  return [
+    `FFVN Sensi Lab · ${state.ob.version}`,
+    `Thiết bị: ${state.deviceName} | HUD ${state.hud} ngón | Chiều rộng tối thiểu (DPI): ${state.minWidth||"không rõ"}`,
+    `Chế độ: ${MODE_LABEL[state.mode]} | Vũ khí: ${state.weapon}`,
+    ...SLIDERS.map((x,i)=>`${x[0]}: ${r.values[i]}`),
+    `Nút bắn tham khảo: ${r.fireButton}%`,
+    "Ghi chú: cấu hình khởi điểm, không bảo đảm headshot."
+  ].join("\n");
+}
+$("copyBtn").addEventListener("click",()=>copyText(buildText(),"Đã chép độ nhạy"));
+$("saveProfile").addEventListener("click",()=>{
+  const r=computeProfile(state.mode);
+  saved.unshift({id:Date.now(),name:`${state.deviceName} · ${MODE_LABEL[state.mode]}`,ob:state.ob.version,values:r.values,fireButton:r.fireButton,when:new Date().toLocaleString("vi-VN")});
+  saved=saved.slice(0,20);try{localStorage.setItem(SAVE_KEY,JSON.stringify(saved))}catch{}
+  renderSaved();toast("Đã lưu hồ sơ trên thiết bị");
+});
+function renderSaved(){
+  const el=$("savedList");
+  if(!saved.length){el.innerHTML='<div class="status">Chưa có hồ sơ. Nhấn “Lưu hồ sơ” sau khi bạn ưng ý.</div>';$("undoTune").disabled=!state.history.length;return}
+  el.innerHTML=saved.map(p=>`<div class="saved"><div><strong>${escapeHtml(p.name)}</strong><small>${p.values.join(" · ")} | Nút ${p.fireButton}% | ${escapeHtml(p.when||"")}</small></div><div class="saved-actions"><button class="btn" data-copy="${p.id}">Chép</button><button class="btn" data-del="${p.id}">Xóa</button></div></div>`).join("");
+  el.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+    const p=saved.find(x=>String(x.id)===b.dataset.copy);if(p)copyText(`${p.name}\n${SLIDERS.map((v,i)=>`${v[0]}: ${p.values[i]}`).join("\n")}\nNút bắn: ${p.fireButton}%`,"Đã chép hồ sơ");
+  }));
+  el.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{
+    saved=saved.filter(x=>String(x.id)!==b.dataset.del);try{localStorage.setItem(SAVE_KEY,JSON.stringify(saved))}catch{}renderSaved();
+  }));
+  $("undoTune").disabled=!state.history.length;
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("shareLink").addEventListener("click",()=>{
+  const params=new URLSearchParams({mode:state.mode,aim:state.aim,steady:state.steady,weapon:state.weapon,hud:state.hud,minWidth:state.minWidth});
+  copyText(`${location.origin}${location.pathname}#${params.toString()}`,"Đã chép liên kết cấu hình");
+});
+function applyHash(){
+  if(!location.hash)return;
+  try{
+    const p=new URLSearchParams(location.hash.slice(1));
+    if(["rank","room","hybrid"].includes(p.get("mode")))state.mode=p.get("mode");
+    if(p.has("aim"))state.aim=clamp(p.get("aim"),1,5);
+    if(p.has("steady"))state.steady=clamp(p.get("steady"),1,5);
+    if(["all","rush","rifle","sniper"].includes(p.get("weapon")))state.weapon=p.get("weapon");
+    if(["2","3","4","5"].includes(p.get("hud")))state.hud=p.get("hud");
+    if(p.has("minWidth"))state.minWidth=String(clamp(p.get("minWidth"),280,900));
+    else if(p.has("dpi"))state.minWidth=String(clamp(p.get("dpi"),280,900));
+  }catch{}
+}
+
+// Swipe calibration canvas
+const canvas=$("dragCanvas"),ctx=canvas.getContext("2d");
+let canvasW=600,canvasH=330,head={x:300,y:68,r:25},start={x:300,y:285,r:33};
+let drag=false,points=[],trails=[],swipes=[];
+function resizeCanvas(){
+  if(!$("tab-test").classList.contains("active"))return;
+  const rect=canvas.getBoundingClientRect();if(!rect.width)return;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvasW=rect.width;canvasH=330;canvas.width=Math.round(canvasW*dpr);canvas.height=Math.round(canvasH*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);head={x:canvasW/2,y:67,r:25};start={x:canvasW/2,y:285,r:32};drawCanvas();
+}
+function drawCanvas(){
+  ctx.clearRect(0,0,canvasW,canvasH);ctx.fillStyle="#0b1018";ctx.fillRect(0,0,canvasW,canvasH);
+  ctx.strokeStyle="#ffffff12";ctx.lineWidth=1;
+  for(let y=52;y<canvasH;y+=48){ctx.beginPath();ctx.moveTo(16,y);ctx.lineTo(canvasW-16,y);ctx.stroke()}
+  ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(canvasW/2,10);ctx.lineTo(canvasW/2,canvasH-10);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#263341";ctx.strokeStyle="#566579";ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(canvasW/2,144,Math.min(48,canvasW*.15),43,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#fa555522";ctx.strokeStyle="#ff625d";ctx.lineWidth=2.2;ctx.beginPath();ctx.arc(head.x,head.y,head.r,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#ff7772";ctx.beginPath();ctx.arc(head.x,head.y,3,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#d6dce5";ctx.font="700 10px system-ui";ctx.textAlign="center";ctx.fillText("VÙNG ĐẦU / ĐIỂM DỪNG",head.x,head.y-34);
+  trails.forEach(t=>{ctx.strokeStyle=t.color;ctx.lineWidth=2.3;ctx.beginPath();t.pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()});
+  if(points.length>1){ctx.strokeStyle="#ff817b";ctx.lineWidth=3;ctx.lineCap="round";ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()}
+  ctx.fillStyle=drag?"#e43d40":"#e43d4033";ctx.strokeStyle="#ff6c67";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(start.x,start.y,start.r,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#fff";ctx.font="700 11px system-ui";ctx.fillText("VUỐT LÊN ↑",start.x,start.y+4);
+}
+function pos(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,t:Number.isFinite(e.timeStamp)?e.timeStamp:performance.now()}}
+canvas.addEventListener("pointerdown",e=>{
+  const p=pos(e);if(Math.hypot(p.x-start.x,p.y-start.y)>start.r+52&&p.y<190)return;
+  drag=true;points=[p];canvas.setPointerCapture(e.pointerId);drawCanvas();e.preventDefault();
+});
+canvas.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  const coalesced=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  coalesced.forEach(ev=>points.push(pos(ev)));drawCanvas();
+});
+function endSwipe(){
+  if(!drag)return;drag=false;
+  if(points.length>=2){
+    const first=points[0],last=points[points.length-1],dy=first.y-last.y,dt=Math.max(1,last.t-first.t);
+    if(dy>25){
+      const errY=last.y-head.y,errX=last.x-head.x;
+      const speed=Math.hypot(last.x-first.x,last.y-first.y)/dt;
+      const category=errY< -25?"Vượt đầu":errY>25?"Chưa tới đầu":Math.abs(errX)>canvasW*.12?"Lệch ngang":"Gần tâm";
+      const color=category==="Gần tâm"?"#4fd29a":category==="Vượt đầu"?"#ed9b4b":"#df6661";
+      trails.push({pts:points.slice(),color});trails=trails.slice(-8);
+      swipes.push({errY,errX,speed});swipes=swipes.slice(-12);updateSwipeStats(category);
+    }
+  }
+  points=[];drawCanvas();
+}
+canvas.addEventListener("pointerup",endSwipe);canvas.addEventListener("pointercancel",endSwipe);
+function updateSwipeStats(category){
+  const n=swipes.length,avgY=swipes.reduce((a,b)=>a+b.errY,0)/n,avgX=swipes.reduce((a,b)=>a+b.errX,0)/n,avgS=swipes.reduce((a,b)=>a+b.speed,0)/n;
+  $("sampleCount").textContent=n;$("verticalError").textContent=`${avgY>0?"+":""}${avgY.toFixed(0)} px`;
+  $("horizontalError").textContent=`${Math.abs(avgX).toFixed(0)} px`;$("swipeSpeed").textContent=`${avgS.toFixed(2)} px/ms`;
+  let msg="";
+  if(n<3)msg=`Lượt gần nhất: ${category}. Cần tối thiểu 3 lần vuốt hợp lệ, nên làm đủ 5 lần để lấy trung bình.`;
+  else if(avgY>22){state.feelOffset=[4,4,0,0,0,0];msg="Trung bình dừng dưới vùng đầu: cấu hình sẽ tăng General và Red Dot +4 điểm. Nếu tay bạn đổi lực, hãy test lại."}
+  else if(avgY< -22){state.feelOffset=[-4,-4,0,0,0,0];msg="Trung bình vượt lên trên vùng đầu: cấu hình sẽ giảm General và Red Dot −4 điểm."}
+  else if(Math.abs(avgX)>canvasW*.12){state.feelOffset=[0,0,0,0,0,0];msg="Đường vuốt lệch ngang đáng kể. Hãy chỉnh vị trí nút bắn / hướng ngón tay; không nên bù lỗi lệch ngang bằng cách tăng giảm độ nhạy."}
+  else{state.feelOffset=[0,0,0,0,0,0];msg="Điểm dừng trung bình gần vùng đầu. Giữ cấu hình hiện tại và kiểm chứng trong trận thực tế."}
+  $("feelVerdict").textContent=msg;saveState();renderSensitivity();
+}
+$("clearSwipes").addEventListener("click",()=>{
+  swipes=[];trails=[];state.feelOffset=[0,0,0,0,0,0];
+  ["sampleCount","verticalError","horizontalError","swipeSpeed"].forEach((id,i)=>$(id).textContent=i===0?"0":"—");
+  $("feelVerdict").textContent="Đã xóa kết quả. Thực hiện ít nhất 3 lần vuốt mới để hiệu chỉnh.";
+  saveState();drawCanvas();renderSensitivity();
+});
+$("applyFeelBtn").addEventListener("click",()=>{
+  state.applyFeel=$("applyFeel").checked;saveState();switchTab("sensi");
+  toast(swipes.length>=3&&state.applyFeel?"Đã bật hiệu chỉnh theo test":"Chưa có đủ 3 lần vuốt hoặc hiệu chỉnh đang tắt");
+});
+
+// Human reaction test. Not a hardware latency measurement.
+let reactState="idle",reactTimer=null,reactStart=0,reactTimes=[];
+function reactionTap(){
+  if(reactState==="idle"){
+    reactState="wait";$("reactPad").className="react ready";$("reactTitle").textContent="Đợi vùng chuyển ĐỎ...";$("reactSub").textContent="Không chạm trước.";
+    reactTimer=setTimeout(()=>{reactState="go";reactStart=performance.now();$("reactPad").className="react go";$("reactTitle").textContent="CHẠM NGAY!";$("reactSub").textContent="Bấm một lần để ghi thời gian phản ứng."},900+Math.random()*1700);
+  }else if(reactState==="wait"){
+    clearTimeout(reactTimer);reactState="idle";$("reactPad").className="react";$("reactTitle").textContent="Bạn chạm sớm";$("reactSub").textContent="Chạm để bắt đầu lượt mới.";
+  }else{
+    const ms=Math.round(performance.now()-reactStart);reactState="idle";reactTimes.push(ms);reactTimes=reactTimes.slice(-10);
+    const avg=Math.round(reactTimes.reduce((a,b)=>a+b,0)/reactTimes.length);
+    $("reactPad").className="react";$("reactTitle").textContent=`${ms} ms · Chạm để thử tiếp`;
+    $("reactSub").textContent="Đây là thời gian phản ứng tổng hợp, không phải độ trễ màn hình.";
+    $("reactLast").textContent=`${ms} ms`;$("reactAvg").textContent=`${avg} ms`;
+  }
+}
+$("reactPad").addEventListener("pointerdown",e=>{e.preventDefault();reactionTap()});
+$("reactPad").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();reactionTap()}});
+$("resetReact").addEventListener("click",()=>{
+  clearTimeout(reactTimer);reactState="idle";reactTimes=[];$("reactPad").className="react";
+  $("reactTitle").textContent="Chạm để bắt đầu";$("reactSub").textContent="Đợi vùng chuyển đỏ rồi chạm nhanh.";
+  $("reactLast").textContent="—";$("reactAvg").textContent="—";
+});
+
+// PNG export
+$("exportPng").addEventListener("click",()=>{
+  const r=computeProfile(state.mode),c=document.createElement("canvas");c.width=1000;c.height=1100;
+  const x=c.getContext("2d");x.fillStyle="#0b0d12";x.fillRect(0,0,c.width,c.height);
+  const g=x.createLinearGradient(0,0,1000,900);g.addColorStop(0,"#3b1d28");g.addColorStop(1,"#101820");
+  x.fillStyle=g;x.fillRect(35,35,930,1030);
+  x.strokeStyle="#78404a";x.lineWidth=2;x.strokeRect(35,35,930,1030);
+  x.fillStyle="#ff6b65";x.font="800 26px system-ui";x.fillText("FFVN SENSI LAB",80,110);
+  x.fillStyle="#f4f6f9";x.font="800 44px system-ui";x.fillText(`${MODE_LABEL[state.mode]} · ${state.ob.version}`,80,180);
+  x.fillStyle="#b9c3d0";x.font="22px system-ui";x.fillText(`${state.deviceName} · HUD ${state.hud} ngón · Nút bắn ${r.fireButton}%`,80,230);
+  let y=325;
+  SLIDERS.forEach((m,i)=>{
+    x.fillStyle="#eef2f7";x.font="600 24px system-ui";x.fillText(m[0],80,y);
+    x.textAlign="right";x.font="800 30px monospace";x.fillText(String(r.values[i]),910,y);x.textAlign="left";
+    x.fillStyle="#2a3443";x.fillRect(80,y+22,830,17);x.fillStyle=i<2?"#e84b4d":i<4?"#d7a94f":"#8290a4";x.fillRect(80,y+22,830*r.values[i]/200,17);y+=105;
+  });
+  x.fillStyle="#98a6b8";x.font="18px system-ui";x.fillText("Thông số tham khảo · tinh chỉnh trong sân tập · không bảo đảm auto-headshot",80,990);
+  const a=document.createElement("a");a.download=`ffvn-sensi-${state.ob.version.toLowerCase()}.png`;a.href=c.toDataURL("image/png");a.click();toast("Đã xuất ảnh PNG");
+});
+
+// Google / YouTube search links
+function updateSearchLinks(){
+  const q=`Free Fire VN ${state.ob.version} độ nhạy ${state.deviceName} HUD ${state.hud} ${$("searchDevice").value}`.trim();
+  $("googleSearch").href="https://www.google.com/search?q="+encodeURIComponent(q);
+  $("youtubeSearch").href="https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+}
+$("searchDevice").addEventListener("input",updateSearchLinks);
+
+// Import/export OB data
+function exportJson(obj,name){
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("importOb").addEventListener("click",()=>{
+  try{
+    const raw=JSON.parse($("obJson").value);
+    if(!raw||typeof raw!=="object"||!/^OB\d{1,3}$/i.test(String(raw.version||"")))throw new Error("version phải có dạng OB57");
+    const pack={
+      version:String(raw.version).toUpperCase(),
+      title:String(raw.title||"Bản cập nhật do người dùng nhập").slice(0,100),
+      verifiedDate:String(raw.verifiedDate||"Chưa xác minh").slice(0,20),
+      patchDate:String(raw.patchDate||"Chưa rõ").slice(0,20),
+      highlights:Array.isArray(raw.highlights)?raw.highlights.slice(0,12).map(x=>String(x).slice(0,300)):[]
+    };
+    state.ob=pack;saveState();$("topVersion").textContent=`${pack.version} · nhập tay`;
+    $("obTitle").textContent=`${pack.version} · ${pack.title}`;$("obMeta").textContent=`Ngày ghi nhận: ${pack.patchDate} · xác minh: ${pack.verifiedDate}`;
+    $("obStatus").textContent="Đã nạp JSON. Nội dung là dữ liệu bạn cung cấp, chưa được ứng dụng xác minh với Garena.";
+    renderSensitivity();updateSearchLinks();toast("Đã nạp gói dữ liệu");
+  }catch(e){$("obStatus").textContent=`Không nạp được: ${e.message}`}
+});
+$("exportOb").addEventListener("click",()=>exportJson(state.ob,`ffvn-ob-${state.ob.version.toLowerCase()}.json`));
+$("resetOb").addEventListener("click",()=>{
+  state.ob=structuredCopy(DEFAULT_OB);saveState();
+  $("topVersion").textContent=`${DEFAULT_OB.version} · 27/12/2026`;
+  $("obTitle").textContent=`${DEFAULT_OB.version} · ${DEFAULT_OB.title}`;
+  $("obMeta").textContent=`Garena đăng chi tiết phiên bản: ${DEFAULT_OB.patchDate} · kiểm tra ${DEFAULT_OB.verifiedDate}.`;
+  $("obStatus").textContent="Đã khôi phục dữ liệu OB56 mặc định.";renderSensitivity();updateSearchLinks();
+});
+$("minWidth").addEventListener("change",()=>{
+  const n=Number($("minWidth").value);
+  if($("minWidth").value!==""&&(n<280||n>900)){toast("Giá trị chiều rộng tối thiểu ngoài khoảng tham khảo 280–900");}
+});
+$("scanBtn").addEventListener("click",scanDevice);
+$("scanTopBtn").addEventListener("click",scanDevice);
+$("makeBtn").addEventListener("click",()=>{renderSensitivity();switchTab("sensi")});
+window.addEventListener("resize",()=>{if($("tab-test").classList.contains("active"))resizeCanvas()});
+
+// Boot
+applyHash();
+syncFormFromState();
+$("aim").value=state.aim;$("steady").value=state.steady;$("applyFeel").checked=state.applyFeel;
+$("topVersion").textContent=`${state.ob.version} · ${state.ob.verifiedDate}`;
+$("obTitle").textContent=`${state.ob.version} · ${state.ob.title}`;
+$("obMeta").textContent=`Ngày chi tiết: ${state.ob.patchDate} · ghi nhận: ${state.ob.verifiedDate}.`;
+$("obJson").value=JSON.stringify(state.ob,null,2);
+renderSensitivity();renderDeviceAdvice();updateSearchLinks();
+if(state.lastScan){
+  const z=state.lastScan;
+  $("osStat").textContent=z.os||"—";$("screenStat").textContent=z.w&&z.h?`${z.w} × ${z.h}`:"—";
+  $("dprStat").textContent=z.dpr?`${z.dpr}×`:"—";$("touchStat").textContent=z.touch??"—";
+  $("cpuStat").textContent=z.cores?`${z.cores} luồng`:"—";$("memStat").textContent=z.memory?`≈${z.memory} GB`:"—";
+  $("gpuStat").textContent=z.gpu||"—";$("frameStat").textContent=z.frame?.fps?`~${z.frame.fps} FPS`:"—";
+  $("networkStat").textContent=z.net||"—";$("batteryStat").textContent=z.battery?`${z.battery.pct}%`:"—";
+  $("deviceHeading").textContent=state.deviceName;$("scanBadge").textContent="Đã quét trước đó";
+  $("scanStatus").textContent="Hiển thị kết quả lần quét trước. Nhấn quét để cập nhật.";
+}
+drawCanvas();
+})();
+</script>
+</body>
+</html>
