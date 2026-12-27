@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="FFVN Sensitivity AI - phân tích thiết bị và đề xuất độ nhạy Free Fire VN.">
+<title>FFVN Sensitivity AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#162239;--line:#263650;--text:#edf4ff;--muted:#91a2bc;--cyan:#54e5e1;--blue:#638bff;--green:#65e6a5;--orange:#ffbd69}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% -10%,#1b3760 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:22px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07111e;font-weight:1000;font-size:18px;box-shadow:0 8px 30px #54e5e133}
+.brand b{display:block;font-size:17px;letter-spacing:.3px}
+.brand small,.muted{color:var(--muted)}
+.pill{border:1px solid #2b795e;color:var(--green);background:#123126;padding:6px 10px;border-radius:30px;font-size:12px}
+.hero{padding:25px;border:1px solid #2d496b;border-radius:24px;background:linear-gradient(115deg,#142743,#111b30 65%,#172b48);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-75px;top:-110px;background:#54e5e11a;filter:blur(2px)}
+.eyebrow{font-size:12px;color:var(--cyan);font-weight:800;letter-spacing:1.5px}
+.hero h1{font-size:clamp(25px,5vw,39px);line-height:1.12;margin:9px 0}
+.hero p{color:#b6c7df;max-width:650px;margin:0}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px}
+button,.btn{border:0;border-radius:12px;padding:11px 15px;font:700 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:7px}
+.primary{background:linear-gradient(100deg,var(--cyan),#8bafff);color:#07111e}
+.secondary{background:#23334e;color:var(--text);border:1px solid #344968}
+.ghost{background:transparent;border:1px solid #39516f;color:#c9d8ee}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:15px}
+.card{background:linear-gradient(180deg,#121d30,#101827);border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+.card h2{font-size:17px;margin:0 0 12px}
+.card h3{font-size:14px;margin:0 0 7px}
+.sub{font-size:12px;color:var(--muted);margin-top:-7px;margin-bottom:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#0c1423;border:1px solid #23344e;border-radius:13px;padding:12px}
+.stat strong{display:block;font-size:18px;color:var(--cyan);overflow-wrap:anywhere}
+.stat small{color:var(--muted);font-size:11px}
+.field{margin:12px 0}
+.field label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#c6d4e8;margin-bottom:6px}
+.field input[type=text],.field input[type=number],.field select{width:100%;background:#0b1423;border:1px solid #31435e;color:var(--text);border-radius:10px;padding:11px;font:inherit;min-width:0}
+.field input[type=range]{width:100%;accent-color:var(--cyan)}
+.modebar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mode{background:#0c1525;border:1px solid #31435e;color:#aebed4}
+.mode.active{background:#183a49;border-color:var(--cyan);color:var(--cyan);box-shadow:inset 0 0 0 1px #54e5e133}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.sens{background:#0b1423;border:1px solid #2b405d;padding:13px;border-radius:13px}
+.sens span{display:block;color:var(--muted);font-size:12px}
+.sens b{font-size:27px;color:var(--cyan)}
+.sens small{display:block;color:#8498b4;font-size:10px}
+.note{border-left:3px solid var(--orange);padding:9px 12px;background:#33271855;color:#d9c8ad;border-radius:0 9px 9px 0;font-size:12px}
+.status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}
+.source{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #25344b}
+.source:last-child{border:0}
+.source a{color:var(--cyan);text-decoration:none;font-size:13px}
+.source small{display:block;color:var(--muted)}
+.foot{text-align:center;color:#71829b;font-size:11px;margin-top:22px}
+@media(max-width:720px){
+.span-8,.span-6,.span-4{grid-column:span 12}
+.stats{grid-template-columns:repeat(2,1fr)}
+.hero{padding:21px}
+.result{grid-template-columns:repeat(2,1fr)}
+.top{align-items:flex-start}
+.pill{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+ <div class="brand">
+  <div class="logo">FF</div>
+  <div><b>FFVN SENSITIVITY AI</b><small>DEVICE LAB · HEADSHOT PROFILE</small></div>
+ </div>
+ <span class="pill">● BẢN THỬ NGHIỆM</span>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">FREE FIRE VN · DEVICE ANALYZER</div>
+ <h1>Tìm độ nhạy hợp với<br>thiết bị của bạn.</h1>
+ <p>Kiểm tra khả năng trình duyệt, ghi nhận thông số máy và tạo cấu hình khởi điểm cho kéo tâm, headshot và súng tỉa.</p>
+ <div class="hero-actions">
+  <button class="primary" id="scanBtn">⌕ Quét thiết bị</button>
+  <button class="secondary" id="recommendBtn">✦ Tạo độ nhạy</button>
+ </div>
+</section>
+
+<div class="grid">
+
+<section class="card span-8">
+ <h2>01 / Phân tích thiết bị</h2>
+ <p class="sub">Tương thích Android, iPhone, iPad, tablet và máy tính. Chỉ đọc thông tin mà trình duyệt cho phép.</p>
+ <div class="stats">
+  <div class="stat"><strong id="os">Chưa quét</strong><small>Hệ điều hành</small></div>
+  <div class="stat"><strong id="screen">--</strong><small>Độ phân giải màn hình</small></div>
+  <div class="stat"><strong id="dpr">--</strong><small>Device pixel ratio</small></div>
+  <div class="stat"><strong id="touch">--</strong><small>Điểm chạm tối đa (nếu có)</small></div>
+  <div class="stat"><strong id="viewport">--</strong><small>Kích thước vùng web</small></div>
+  <div class="stat"><strong id="refresh">--</strong><small>Tần số quét</small></div>
+ </div>
+ <div class="status" id="scanStatus">Nhấn “Quét thiết bị”. Không yêu cầu root hoặc cài ứng dụng phụ.</div>
+ <div class="note">DPR là tỷ lệ điểm ảnh trình duyệt, KHÔNG phải DPI hệ thống. iPhone/iPad không có trường DPI Android tương đương. Trang web không thể tự đọc DPI hệ thống, RAM chính xác, GPU, nhiệt độ hoặc thông số bên trong Free Fire.</div>
+</section>
+
+<section class="card span-4">
+ <h2>02 / Hồ sơ máy</h2>
+ <p class="sub">Sửa thông tin nếu kết quả tự nhận diện chưa chính xác.</p>
+ <div class="field"><label>Tên thiết bị</label><input id="device" type="text" value="Tự nhận diện thiết bị"></div>
+ <div class="field"><label>DPI hệ thống (Android, tùy chọn)</label><input id="dpi" type="number" min="100" max="1000" value="" placeholder="Nhập nếu biết (Android)"></div>
+ <div class="field"><label>HUD</label>
+  <select id="hud">
+   <option value="2">2 ngón</option><option value="3">3 ngón</option><option value="4">4 ngón</option><option value="5">5 ngón</option><option value="6">6 ngón</option>
+  </select>
+ </div>
+ <div class="field"><label>Mức đồ họa đang dùng</label>
+  <select id="graphics"><option>Ưu tiên FPS</option><option selected>Mượt</option><option>Cao</option><option>Siêu cao</option></select>
+ </div>
+</section>
+
+<section class="card span-12">
+ <h2>03 / Chọn phong cách chiến đấu</h2>
+ <div class="modebar">
+  <button class="mode active" data-mode="rank">🏆 Leo Rank</button>
+  <button class="mode" data-mode="room">🎯 Bắn Phòng</button>
+  <button class="mode" data-mode="mix">⚡ Tích hợp</button>
+ </div>
+ <div class="field">
+  <label>Ưu tiên ngắm bắn <b id="aimLabel">Cân bằng kéo tâm và kiểm soát</b></label>
+  <input id="aim" type="range" min="1" max="5" value="3">
+ </div>
+ <div class="field">
+  <label>Độ ổn định cảm ứng mong muốn <b id="steadyLabel">3/5</b></label>
+  <input id="steady" type="range" min="1" max="5" value="3">
+ </div>
+ <div class="field">
+  <label>Vũ khí ưu tiên</label>
+  <select id="weapon">
+   <option value="all">Tất cả súng + súng tỉa</option>
+   <option value="rush">Shotgun / SMG</option>
+   <option value="rifle">AR / SMG</option>
+   <option value="sniper">Súng tỉa</option>
+  </select>
+ </div>
+ <div class="hero-actions">
+  <button class="primary" id="calcBtn">Tạo cấu hình đề xuất</button>
+  <button class="ghost" id="copyBtn">Sao chép độ nhạy</button>
+ </div>
+</section>
+
+<section class="card span-8">
+ <h2>04 / Độ nhạy đề xuất</h2>
+ <p class="sub" id="profileName">Hồ sơ Leo Rank · giá trị khởi điểm</p>
+ <div class="result" id="results">
+  <div class="sens"><span>Tổng quan</span><b>--</b><small>General</small></div>
+  <div class="sens"><span>Red Dot</span><b>--</b><small>Ống ngắm chấm đỏ</small></div>
+  <div class="sens"><span>2X Scope</span><b>--</b><small>Ống ngắm 2X</small></div>
+  <div class="sens"><span>4X Scope</span><b>--</b><small>Ống ngắm 4X</small></div>
+  <div class="sens"><span>Sniper Scope</span><b>--</b><small>Ống ngắm súng tỉa</small></div>
+  <div class="sens"><span>Free Look</span><b>--</b><small>Nhìn xung quanh</small></div>
+ </div>
+ <p class="status" id="reason">Quét thiết bị và chọn phong cách để tạo cấu hình.</p>
+ <div class="note">Không tồn tại một bộ số bảo đảm full đỏ cho mọi người. Đây là cấu hình xuất phát để thử trong sân tập, sau đó tinh chỉnh theo lực kéo ngón tay, FPS, HUD và thói quen ngắm.</div>
+</section>
+
+<section class="card span-4">
+ <h2>05 / Kiểm tra cảm ứng</h2>
+ <p class="sub">Thử rê ngón tay trong vùng bên dưới. Không ghi lại nội dung chạm.</p>
+ <div id="touchPad" style="height:170px;border:1px dashed #4d6b91;border-radius:14px;background:repeating-linear-gradient(45deg,#101c2e,#101c2e 10px,#14233a 10px,#14233a 20px);display:grid;place-items:center;text-align:center;color:#9fb2ce;touch-action:none;user-select:none">
+  <div><b>VÙNG THỬ CẢM ỨNG</b><br><small>Chạm và rê ngón tay</small></div>
+ </div>
+ <div class="stats" style="grid-template-columns:1fr 1fr;margin-top:10px">
+  <div class="stat"><strong id="moves">0</strong><small>Điểm di chuyển</small></div>
+  <div class="stat"><strong id="duration">0 ms</strong><small>Thời gian thao tác</small></div>
+ </div>
+ <div class="status" id="touchStatus">Có thể thử trên màn hình cảm ứng của điện thoại, tablet hoặc máy tính hỗ trợ touch. Đây không phải phép đo độ trễ phần cứng.</div>
+</section>
+
+<section class="card span-6">
+ <h2>06 / Phiên bản & cập nhật OB</h2>
+ <div class="stats" style="grid-template-columns:1fr 1fr">
+  <div class="stat"><strong id="obVersion">OB56</strong><small>Phiên bản khởi tạo</small></div>
+  <div class="stat"><strong>10/12/2026</strong><small>Ngày tham chiếu OB56</small></div>
+ </div>
+ <p class="status">HTML tĩnh không thể tự xác nhận phiên bản mới nếu không có máy chủ trung gian/API. Hãy đối chiếu thông tin tại nguồn Garena.</p>
+ <div class="hero-actions">
+  <a class="btn secondary" href="https://ff.garena.com/vn/news/" target="_blank" rel="noopener">Tin tức Garena ↗</a>
+  <a class="btn ghost" href="https://ff.garena.com/en/news/20/" target="_blank" rel="noopener">Patch notes ↗</a>
+ </div>
+</section>
+
+<section class="card span-6">
+ <h2>07 / Nghiên cứu đa nguồn</h2>
+ <p class="sub">Mở tìm kiếm theo phiên bản và thiết bị. Kiểm tra ngày đăng và đối chiếu trước khi áp dụng.</p>
+ <div class="source"><div><b>Garena Việt Nam</b><small>Nguồn chính thức, cập nhật và thông báo</small></div><a href="https://ff.garena.com/vn/news/" target="_blank" rel="noopener">Mở nguồn ↗</a></div>
+ <div class="source"><div><b>Google Search</b><small>Tìm độ nhạy FFVN OB mới</small></div><a id="googleSearch" href="#" target="_blank" rel="noopener">Tìm kiếm ↗</a></div>
+ <div class="source"><div><b>YouTube</b><small>Tham khảo test thực tế từ người chơi</small></div><a id="youtubeSearch" href="#" target="_blank" rel="noopener">Xem thử nghiệm ↗</a></div>
+ <div class="source"><div><b>Google Play</b><small>Thông tin ứng dụng Free Fire VN</small></div><a href="https://play.google.com/store/apps/details?id=com.garena.ffvn" target="_blank" rel="noopener">Mở ứng dụng ↗</a></div>
+</section>
+
+</div>
+<div class="foot">FFVN Sensitivity AI · Hỗ trợ trình duyệt Android, iOS/iPadOS và máy tính · Công cụ tham khảo độc lập, không liên kết hoặc được Garena chứng nhận.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let mode="rank",lastValues=null,touchStart=0,moveCount=0;
+
+function detectOS(ua){
+ if(/Android/i.test(ua))return"Android";
+ if(/iPhone|iPad|iPod/i.test(ua))return"iOS";
+ if(/Windows/i.test(ua))return"Windows";
+ if(/Mac OS/i.test(ua))return"macOS";
+ return"Không xác định";
+}
+
+function scan(){
+ const ua=navigator.userAgent||"",scr=screen,dpr=window.devicePixelRatio||1;
+ const platform=detectOS(ua);
+
+ if(platform==="Android"&&$("device").value==="Tự nhận diện thiết bị")
+  $("device").value="Thiết bị Android (chưa rõ model)";
+
+ if(platform==="iOS"&&$("device").value==="Tự nhận diện thiết bị")
+  $("device").value=/iPad/i.test(ua)?"iPad (chưa rõ đời máy)":"iPhone (chưa rõ đời máy)";
+
+ if(platform!=="Android"&&$("dpi").value==="")
+  $("dpi").placeholder="Không áp dụng / không có DPI hệ thống";
+
+ $("os").textContent=platform;
+ $("screen").textContent=(scr.width||0)+" × "+(scr.height||0);
+ $("dpr").textContent=dpr.toFixed(2)+"×";
+ $("touch").textContent=("maxTouchPoints" in navigator)?navigator.maxTouchPoints:"Không rõ";
+ $("viewport").textContent=innerWidth+" × "+innerHeight;
+ $("refresh").textContent="Không đọc được";
+ $("scanStatus").textContent="Đã đọc thông tin trình duyệt lúc "+new Date().toLocaleTimeString("vi-VN")+". Tần số quét màn hình không được trình duyệt cung cấp ổn định.";
+
+ if(!/Android|iPhone|iPad|iPod/i.test(ua))
+  $("scanStatus").textContent+=" Thiết bị hiện tại có thể không phải điện thoại.";
+}
+
+function clamp(v){return Math.max(0,Math.min(200,Math.round(v)))}
+
+function calculate(){
+ const rawDpi=Number($("dpi").value);
+ const dpi=rawDpi>=100&&rawDpi<=1000?rawDpi:449;
+ const aim=Number($("aim").value);
+ const steady=Number($("steady").value);
+ const weapon=$("weapon").value;
+
+ const dpiFactor=rawDpi>=100&&rawDpi<=1000
+  ?Math.max(-7,Math.min(7,(449-dpi)/35)):0;
+
+ const modeBase=mode==="rank"
+  ?[184,178,170,160,92,145]
+  :mode==="room"
+  ?[196,190,180,168,105,150]
+  :[190,184,175,164,98,148];
+
+ const aimAdjust=(aim-3)*3;
+ const steadyAdjust=(steady-3)*2;
+
+ let vals=modeBase.map((v,i)=>
+  v+dpiFactor+(i<3?aimAdjust:aimAdjust*.45)-steadyAdjust*(i===4?1.2:.65)
+ );
+
+ if(weapon==="sniper"){
+  vals[0]-=3;vals[1]-=3;vals[2]-=2;vals[3]-=2;vals[4]+=5;
+ }
+ if(weapon==="rush"){
+  vals[0]+=3;vals[1]+=4;vals[2]+=2;vals[4]-=4;
+ }
+ if(weapon==="rifle"){
+  vals[0]+=1;vals[1]+=2;
+ }
+
+ lastValues=vals.map(clamp);
+
+ const names=["Tổng quan","Red Dot","2X Scope","4X Scope","Sniper Scope","Free Look"];
+ const desc=["General","Ống ngắm chấm đỏ","Ống ngắm 2X","Ống ngắm 4X","Ống ngắm súng tỉa","Nhìn xung quanh"];
+
+ $("results").innerHTML=lastValues.map((v,i)=>
+  `<div class="sens"><span>${names[i]}</span><b>${v}</b><small>${desc[i]}</small></div>`
+ ).join("");
+
+ $("profileName").textContent="Hồ sơ "+({rank:"Leo Rank",room:"Bắn Phòng",mix:"Tích hợp"}[mode])+" · đề xuất thử nghiệm";
+
+ $("reason").textContent=`Thiết bị: ${$("device").value||"Chưa nhập"} · DPI ${rawDpi>=100&&rawDpi<=1000?"đã nhập: "+dpi:"chưa cung cấp (dùng mức tham chiếu trung tính)"} · HUD: ${$("hud").value} ngón · Đồ họa: ${$("graphics").value}. Hãy thử 10–15 phút và chỉnh từng mục 2–4 điểm.`;
+}
+
+function copyValues(){
+ if(!lastValues)calculate();
+
+ const names=["Tổng quan","Red Dot","2X Scope","4X Scope","Sniper Scope","Free Look"];
+ const txt="FFVN Sensitivity AI - "+({rank:"Leo Rank",room:"Bắn Phòng",mix:"Tích hợp"}[mode])+"\n"+
+  names.map((n,i)=>n+": "+lastValues[i]).join("\n")+
+  "\nDPI: "+$("dpi").value+" | HUD: "+$("hud").value+" ngón";
+
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(txt)
+   .then(()=>$("reason").textContent="Đã sao chép cấu hình.")
+   .catch(()=>fallbackCopy(txt));
+ }else{
+  fallbackCopy(txt);
+ }
+}
+
+function fallbackCopy(txt){
+ const t=document.createElement("textarea");
+ t.value=txt;
+ t.style.position="fixed";
+ t.style.opacity="0";
+ document.body.appendChild(t);
+ t.focus();
+ t.select();
+
+ try{
+  const ok=document.execCommand("copy");
+  $("reason").textContent=ok
+   ?"Đã sao chép cấu hình."
+   :"Không thể sao chép tự động. Hãy chọn và sao chép thủ công.";
+ }catch(e){
+  $("reason").textContent="Không thể sao chép tự động. Hãy chọn và sao chép thủ công.";
+ }
+ t.remove();
+}
+
+document.querySelectorAll(".mode").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  mode=btn.dataset.mode;
+  calculate();
+ });
+});
+
+$("aim").addEventListener("input",e=>{
+ $("aimLabel").textContent=["Kiểm soát","Ổn định","Cân bằng","Kéo tâm mạnh","Kéo tâm rất mạnh"][e.target.value-1];
+ calculate();
+});
+
+$("steady").addEventListener("input",e=>{
+ $("steadyLabel").textContent=e.target.value+"/5";
+ calculate();
+});
+
+$("scanBtn").addEventListener("click",scan);
+
+$("recommendBtn").addEventListener("click",()=>{
+ scan();
+ calculate();
+ $("results").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+$("calcBtn").addEventListener("click",calculate);
+$("copyBtn").addEventListener("click",copyValues);
+
+["dpi","device","hud","graphics","weapon"].forEach(id=>{
+ $(id).addEventListener("change",()=>{
+  calculate();
+  updateSearchLinks();
+ });
+});
+
+const pad=$("touchPad");
+
+pad.addEventListener("pointerdown",e=>{
+ touchStart=performance.now();
+ moveCount=0;
+ pad.setPointerCapture(e.pointerId);
+ $("touchStatus").textContent="Đang ghi nhận thao tác trong vùng thử.";
+});
+
+pad.addEventListener("pointermove",e=>{
+ if(e.buttons||e.pressure>0){
+  moveCount++;
+  $("moves").textContent=moveCount;
+ }
+});
+
+function finishTouch(){
+ if(touchStart){
+  $("duration").textContent=Math.round(performance.now()-touchStart)+" ms";
+  $("touchStatus").textContent="Đã kết thúc lượt thử. Số điểm rê: "+moveCount+". Không đại diện cho độ trễ cảm ứng phần cứng.";
+  touchStart=0;
+ }
+}
+
+pad.addEventListener("pointerup",finishTouch);
+pad.addEventListener("pointercancel",finishTouch);
+
+function updateSearchLinks(){
+ const q=encodeURIComponent("Free Fire VN "+$("obVersion").textContent+" độ nhạy headshot "+$("device").value);
+ $("googleSearch").href="https://www.google.com/search?q="+q;
+ $("youtubeSearch").href="https://www.youtube.com/results?search_query="+q;
+}
+
+$("device").addEventListener("input",updateSearchLinks);
+window.addEventListener("resize",()=>{
+ $("viewport").textContent=innerWidth+" × "+innerHeight;
+});
+
+scan();
+calculate();
+updateSearchLinks();
+</script>
+</body>
+</html>
